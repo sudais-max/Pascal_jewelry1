@@ -1,0 +1,560 @@
+body {
+  margin: 0;
+  font-family: Arial;
+}
+
+.search-icon{
+  color:white ;
+}
+  
+
+/* Left */
+.left {
+  font-size: 20px;
+  cursor: pointer;
+}
+
+/* Center Logo */
+.center {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.center img {
+  width: 80px;
+}
+
+    body {
+    margin: 0;
+    font-family: Arial;
+    background: #111;
+    color: white;
+}
+
+
+
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background-color: #fcfcfc;
+}
+
+/* Header styling as requested */
+.header {
+    background-color: #111;
+    color: #fff;
+    padding: 15px 40px;
+    display: flex;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.logo {
+    margin-left: 40px;
+    font-size: 22px;
+    letter-spacing: 2px;
+    font-weight: bold;
+    color: #d4af37; /* Gold Color */
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+
+
+
+   :root {
+            --gold: #D4AF37;
+            --black: #000000;
+            --dark-grey: #1a1a1a;
+            --white: #ffffff;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Playfair Display', serif, 'Segoe UI', sans-serif; }
+        
+        body { background-color: var(--black); color: var(--gold); }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 4%;
+            background: var(--black);
+            border-bottom: 2px solid var(--gold);
+            position: relative;
+            z-index: 1000;
+        }
+
+        /* --- DESKTOP: Brands Dropdown (Left) --- */
+        .brand-btn-main {
+            background: var(--gold); color: var(--black); padding: 10px 20px;
+            border: none; border-radius: 4px; cursor: pointer; font-weight: bold;
+            display: flex; align-items: center; gap: 8px; text-transform: uppercase;
+        }
+        .brand-btn-main:hover { background: var(--white); color: var(--black); }
+
+        .dropdown-menu {
+            display: none; position: absolute; top: 110%; left: 0;
+            background: var(--black); min-width: 260px; border: 1px solid var(--gold);
+            box-shadow: 0 10px 30px rgba(212, 175, 55, 0.3);
+        }
+        .dropdown-menu.active { display: block; }
+
+        .brand-item {
+            position: relative; padding: 15px 20px; border-bottom: 1px solid #333;
+            cursor: pointer; display: flex; justify-content: space-between; align-items: center;
+            color: var(--gold); transition: 0.3s;
+        }
+        .brand-item:hover { background: var(--gold); color: var(--black); }
+
+        /* Submenu for Desktop */
+        .submenu {
+            display: none; position: absolute; left: 100%; top: -1px;
+            background: var(--black); border: 1px solid var(--gold); min-width: 180px;
+        }
+        .brand-item:hover .submenu { display: block; }
+        .submenu a { 
+            display: block; padding: 12px 15px; color: var(--gold); 
+            text-decoration: none; font-size: 14px; border-bottom: 1px solid #333;
+        }
+        .submenu a:hover { background: var(--white); color: var(--black); }
+
+        /* --- CENTER: Logo --- */
+        .logo { position: absolute; left: 50%; transform: translateX(-50%); }
+        .logo img { height: 55px; display: block; filter: drop-shadow(0 0 5px var(--gold)); }
+
+        /* --- RIGHT: Icons (Desktop) --- */
+        .header-right-icons { display: flex; gap: 25px; align-items: center; }
+        .header-right-icons a { color: var(--gold); font-size: 1.4rem; text-decoration: none; transition: 0.3s; }
+        .header-right-icons a:hover { color: var(--white); transform: scale(1.1); }
+
+        .cart-wrapper { position: relative; }
+        .cart-count {
+            position: absolute; top: -8px; right: -10px;
+            background: var(--white); color: var(--black); border-radius: 50%;
+            padding: 2px 6px; font-size: 11px; font-weight: bold;
+        }
+
+        /* --- MOBILE TOGGLE --- */
+        .mobile-toggle { display: none; font-size: 28px; cursor: pointer; color: var(--gold); background: none; border: none; }
+
+        /* MOBILE NAV MENU */
+        .mobile-nav {
+            display: none; position: absolute; top: 100%; left: 0; width: 100%;
+            background: var(--black); flex-direction: column; border-top: 2px solid var(--gold);
+            max-height: 85vh; overflow-y: auto;
+        }
+        .mobile-nav.active { display: flex; }
+
+        .nav-link-mob { padding: 18px 25px; color: var(--gold); text-decoration: none; border-bottom: 1px solid #333; font-weight: bold; text-transform: uppercase; }
+        .nav-link-mob:hover { background: var(--dark-grey); color: var(--white); }
+        
+        /* Mobile Brands Accordion */
+        .mob-brand-header { padding: 18px 25px; background: var(--dark-grey); color: var(--gold); font-weight: bold; cursor: pointer; display: flex; justify-content: space-between; border-bottom: 1px solid var(--gold); }
+        .mob-brand-list { display: none; background: var(--black); }
+        .mob-brand-list.open { display: block; }
+        .mob-brand-item { padding: 15px 30px; border-bottom: 1px solid #222; }
+        .mob-brand-item strong { color: var(--white); display: block; margin-bottom: 10px; font-size: 16px; }
+        .mob-cat-links { display: flex; flex-wrap: wrap; gap: 8px; }
+        .mob-cat-links a { font-size: 12px; color: var(--black); background: var(--gold); padding: 5px 12px; border-radius: 2px; text-decoration: none; font-weight: bold; }
+        .mob-cat-links a:hover { background: var(--white); }
+
+        @media (max-width: 850px) {
+            .desktop-brands, .header-right-icons { display: none; }
+            .mobile-toggle { display: block; }
+            .logo { position: static; transform: none; margin: 0 auto; }
+        }
+
+
+
+
+
+
+.hero {
+    background: url('https://images.unsplash.com/photo-1605100804763-247f67b3557e') no-repeat center/cover;
+    height: 80vh;
+    display: flex;
+    align-items: center;
+    color: white;
+    position: relative;
+    margin-top: 2rem;
+}
+
+.hero::before {
+    content: "";
+    position: absolute;
+    background: rgba(0,0,0,0.6);
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 500px;
+}
+
+.hero h1 {
+    font-size: 32px;
+    font-weight: bold;
+}
+
+.hero p {
+    font-size: 14px;
+}
+
+.btn-gold {
+    background: #d4a64a;
+    color: white;
+    border: none;
+}
+
+/* FEATURES */
+.features {
+    padding: 60px 0;
+    background: #f5f5f5;
+}
+
+.feature-box {
+    text-align: center;
+    padding: 20px;
+}
+
+.feature-box img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+}
+
+.feature-box h5 {
+    margin-top: 15px;
+    font-weight: bold;
+}
+.gold-footer {
+  background: linear-gradient(to right, #000000, #6f5a1a);
+  color: gold;
+  padding: 50px 0;
+  font-family: Arial;
+}
+
+.gold-footer .logo {
+  color: gold;
+  font-size: 22px;
+  font-weight: bold;
+}
+
+.gold-footer p {
+  font-size: 14px;
+  color: gold;
+  line-height: 1.6;
+}
+
+.gold-footer h5 {
+  color: gold;
+  margin-bottom: 15px;
+  font-size: 18px;
+}
+
+.gold-footer ul {
+  list-style: none;
+  padding: 0;
+}
+
+.gold-footer ul li {
+  margin-bottom: 8px;
+}
+
+.gold-footer ul li a {
+  color: gold;
+  text-decoration: none;
+  font-size: 14px;
+  transition: 0.3s;
+}
+
+.gold-footer ul li a:hover {
+  color: white;
+  padding-left: 5px;
+}
+
+.gold-footer hr {
+  border: 0.5px solid gold;
+  margin: 30px 0;
+}
+
+.gold-footer .text-center {
+  text-align: center;
+  font-size: 14px;
+}
+
+/* layout fix (important for same look) */
+.container {
+  width: 90%;
+  margin: auto;
+}
+
+.row {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+
+.col-md-4 {
+  width: 30%;
+}
+
+/* responsive */
+@media (max-width: 768px) {
+  .col-md-4 {
+    width: 100%;
+    margin-bottom: 20px;
+  }
+}
+ body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+  }
+
+  .navbar {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    padding: 15px 40px;
+    background: black;
+
+  }
+
+  /* Menu */
+  .menu {
+    display: flex;
+    gap: 20px;
+    
+  }
+
+  
+
+  /* Search Icon */
+  .search-icon {
+    font-size: 16px;
+    cursor: pointer;
+  }
+  
+  
+/* side menu */
+.right{
+    position:fixed;
+    top:0;
+    left:-200px;
+    width:200px;
+    height:100%;
+    background:darkgreen;
+    color:white;
+    padding:20px;
+    transition:0.3s;
+}
+.right a{
+    display:block;
+    margin:15px 0;
+    color:white;
+    text-decoration:none;
+}
+/* 📱 MEDIA QUERIES */
+
+/* Tablet */
+@media(max-width:768px){
+    .grid{
+        grid-template-columns:repeat(2,1fr);
+    }
+}
+
+/* Mobile */
+@media(max-width:480px){
+
+    .nav-links{
+        display:none;
+    }
+
+    .menu-btn{
+        display:block;
+    }
+
+    .grid{
+        grid-template-columns:1fr;
+    }
+}
+.features {
+  text-align: center;
+  color: black;
+}
+
+/* slider ke neche ki css */
+/* PRODUCT SECTION */
+.product-section {
+  margin-top: 40px;
+}
+
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+.product-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 10px;
+  background: white;
+  cursor: pointer;
+}
+
+.product-card img {
+  width: 100%;
+  height: 250px;
+  object-fit: cover;
+  display: block; /* Gap khatam karne ke liye */
+}
+
+/* OVERLAY FIX */
+.overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%; /* Isay full height rakhein image container ki */
+  max-height: 250px; /* Image se bahar na jaye */
+  background: rgba(0, 0, 0, 0.6); /* Thora dark kiya taake button nazar aaye */
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s ease, visibility 0.3s ease;
+  z-index: 5;
+}
+
+.view-btn {
+  background: white;
+  color: black;
+  padding: 10px 20px;
+  text-decoration: none;
+  font-weight: bold;
+  border-radius: 5px;
+  display: inline-block;
+  
+  transform: translateY(20px);
+  transition: transform 0.3s ease;
+  z-index: 10; /* Button overlay ke upar rahega */
+}
+
+/* Sabse important part: Hover sirf parent card par */
+.product-card:hover .overlay {
+  opacity: 1;
+  visibility: visible;
+}
+
+.product-card:hover .view-btn {
+  transform: translateY(0);
+}
+
+.product-info {
+  padding: 15px; /* Thori spacing barhai hai */
+  text-align: center;
+  background: white;
+}
+
+.product-info p {
+  color: green;
+  font-weight: bold;
+  margin-top: 5px;
+}
+
+/* MOBILE */
+@media(max-width: 768px){
+  .product-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+  .product-card img, .overlay {
+    height: 200px; /* Mobile par thora chota */
+  }
+}
+.xr-floating-menu {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+}
+
+/* 🔥 Updated Main Button */
+.xr-main-btn {
+  width: 60px;
+  height: 60px;
+  background: rgba(255,255,255,0.9);
+  color: black;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 22px;
+  cursor: pointer;
+  border: 2px solid black;
+  transition: 0.3s;
+}
+
+/* Hover Effect */
+.xr-main-btn:hover {
+  background: black;
+  color: white;
+}
+
+/* Sub Buttons */
+.xr-sub-btn {
+  position: absolute;
+  right: 5px;
+  bottom: 5px;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  color: white;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 20px;
+  opacity: 0;
+  pointer-events: none;
+  transition: 0.3s;
+}
+
+.xr-insta { background: #E1306C; }
+.xr-map { background: #28a745; }
+.xr-email { background: #ff9800; }
+.xr-top { background: #333; }
+
+/* Show Animation */
+.xr-floating-menu.active .xr-insta {
+  bottom: 70px;
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.xr-floating-menu.active .xr-map {
+  bottom: 130px;
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.xr-floating-menu.active .xr-email {
+  bottom: 190px;
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.xr-floating-menu.active .xr-top {
+  bottom: 250px;
+  opacity: 1;
+  pointer-events: auto;
+}

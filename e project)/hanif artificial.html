@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KHAADI ARTIFICIAL</title>
+    
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- AAPKA BHEJA HUA HEADER CSS (EXACT) --- */
+        :root {
+            --gold: #D4AF37;
+            --black: #000000;
+            --dark-grey: #1a1a1a;
+            --white: #ffffff;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Playfair Display', serif, 'Segoe UI', sans-serif; }
+        
+        body { background-color: var(--black); color: var(--gold); }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 4%;
+            background: var(--black);
+            border-bottom: 2px solid var(--gold);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .brand-btn-main {
+            background: var(--gold); color: var(--black); padding: 10px 20px;
+            border: none; border-radius: 4px; cursor: pointer; font-weight: bold;
+            display: flex; align-items: center; gap: 8px; text-transform: uppercase;
+        }
+        .brand-btn-main:hover { background: var(--white); color: var(--black); }
+
+        .dropdown-menu {
+            display: none; position: absolute; top: 110%; left: 0;
+            background: var(--black); min-width: 260px; border: 1px solid var(--gold);
+            box-shadow: 0 10px 30px rgba(212, 175, 55, 0.3);
+        }
+        .dropdown-menu.active { display: block; }
+
+        .brand-item {
+            position: relative; padding: 15px 20px; border-bottom: 1px solid #333;
+            cursor: pointer; display: flex; justify-content: space-between; align-items: center;
+            color: var(--gold); transition: 0.3s;
+        }
+        .brand-item:hover { background: var(--gold); color: var(--black); }
+
+        .submenu {
+            display: none; position: absolute; left: 100%; top: -1px;
+            background: var(--black); border: 1px solid var(--gold); min-width: 180px;
+        }
+        .brand-item:hover .submenu { display: block; }
+        .submenu a { 
+            display: block; padding: 12px 15px; color: var(--gold); 
+            text-decoration: none; font-size: 14px; border-bottom: 1px solid #333;
+        }
+        .submenu a:hover { background: var(--white); color: var(--black); }
+
+        .logo { position: absolute; left: 50%; transform: translateX(-50%); }
+        .logo img { height: 55px; display: block; filter: drop-shadow(0 0 5px var(--gold)); }
+
+        .header-right-icons { display: flex; gap: 25px; align-items: center; }
+        .header-right-icons a { color: var(--gold); font-size: 1.4rem; text-decoration: none; transition: 0.3s; }
+        .header-right-icons a:hover { color: var(--white); transform: scale(1.1); }
+
+        .cart-wrapper { position: relative; cursor: pointer; }
+        .cart-count {
+            position: absolute; top: -8px; right: -10px;
+            background: var(--white); color: var(--black); border-radius: 50%;
+            padding: 2px 6px; font-size: 11px; font-weight: bold;
+        }
+
+        .mobile-toggle { display: none; font-size: 28px; cursor: pointer; color: var(--gold); background: none; border: none; }
+
+        .mobile-nav {
+            display: none; position: absolute; top: 100%; left: 0; width: 100%;
+            background: var(--black); flex-direction: column; border-top: 2px solid var(--gold);
+            max-height: 85vh; overflow-y: auto;
+        }
+        .mobile-nav.active { display: flex; }
+
+        .nav-link-mob { padding: 18px 25px; color: var(--gold); text-decoration: none; border-bottom: 1px solid #333; font-weight: bold; text-transform: uppercase; }
+        .nav-link-mob:hover { background: var(--dark-grey); color: var(--white); }
+        
+        .mob-brand-header { padding: 18px 25px; background: var(--dark-grey); color: var(--gold); font-weight: bold; cursor: pointer; display: flex; justify-content: space-between; border-bottom: 1px solid var(--gold); }
+        .mob-brand-list { display: none; background: var(--black); }
+        .mob-brand-list.open { display: block; }
+        .mob-brand-item { padding: 15px 30px; border-bottom: 1px solid #222; }
+        .mob-brand-item strong { color: var(--white); display: block; margin-bottom: 10px; font-size: 16px; }
+        .mob-cat-links { display: flex; flex-wrap: wrap; gap: 8px; }
+        .mob-cat-links a { font-size: 12px; color: var(--black); background: var(--gold); padding: 5px 12px; border-radius: 2px; text-decoration: none; font-weight: bold; }
+
+        @media (max-width: 850px) {
+            .desktop-brands, .header-right-icons { display: none; }
+            .mobile-toggle { display: block; }
+            .logo { position: static; transform: none; margin: 0 auto; }
+        }
+
+        /* --- PRODUCT GRID & CART CSS --- */
+        .product-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 30px; max-width: 1200px; margin: 50px auto; padding: 0 20px; }
+        .product-card { background: #111; border: 1px solid #333; border-radius: 15px; overflow: hidden; transition: 0.3s; text-align: center; cursor: pointer; }
+        .product-card:hover { border-color: var(--gold); transform: translateY(-5px); }
+        .product-card img { width: 100%; height: 260px; object-fit: cover; }
+        .p-info { padding: 15px; }
+        .p-title { font-size: 1.1rem; color: #fff; margin-bottom: 10px; }
+        .p-price { font-size: 1.3rem; font-weight: bold; color: var(--gold); }
+        .btn-view { background: var(--gold); color: #000; border: none; padding: 10px 20px; border-radius: 5px; font-weight: bold; margin-top: 10px; width: 100%; cursor: pointer; }
+
+        .cart-drawer { position: fixed; top: 0; right: -100%; width: 400px; height: 100%; background: #000; border-left: 2px solid var(--gold); z-index: 2000; transition: 0.4s; padding: 25px; display: flex; flex-direction: column; color: white; }
+        .cart-drawer.open { right: 0; }
+        .cart-item { display: flex; gap: 15px; padding: 10px 0; border-bottom: 1px solid #333; align-items: center; }
+        .cart-item img { width: 60px; height: 60px; border-radius: 5px; }
+
+        .modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.9); z-index: 3000; justify-content: center; align-items: center; }
+        .modal.active { display: flex; }
+        .modal-content { background: #111; padding: 30px; border: 1px solid var(--gold); width: 90%; max-width: 450px; border-radius: 15px; color: white; position: relative; }
+        .size-btn { border: 1px solid var(--gold); padding: 5px 15px; margin: 5px; display: inline-block; cursor: pointer; border-radius: 20px; }
+        .size-btn.active { background: var(--gold); color: #000; }
+
+        /* --- AAPKA BHEJA HUA FOOTER CSS (EXACT) --- */
+        .gold-footer {
+            background: linear-gradient(to right, #000000, #6f5a1a);
+            color: gold;
+            padding: 50px 0;
+            font-family: Arial;
+            margin-top: 50px;
+        }
+        .gold-footer .logo { color: gold; font-size: 22px; font-weight: bold; }
+        .gold-footer p { font-size: 14px; color: gold; line-height: 1.6; }
+        .gold-footer h5 { color: gold; margin-bottom: 15px; font-size: 18px; }
+        .gold-footer ul { list-style: none; padding: 0; }
+        .gold-footer ul li { margin-bottom: 8px; }
+        .gold-footer ul li a { color: gold; text-decoration: none; font-size: 14px; transition: 0.3s; }
+        .gold-footer ul li a:hover { color: white; padding-left: 5px; }
+        .gold-footer hr { border: 0.5px solid gold; margin: 30px 0; }
+        .gold-footer .text-center { text-align: center; font-size: 14px; }
+        .container { width: 90%; margin: auto; }
+        .row { display: flex; justify-content: space-between; flex-wrap: wrap; }
+        .col-md-4 { width: 30%; }
+        @media (max-width: 768px) { .col-md-4 { width: 100%; margin-bottom: 20px; } .cart-drawer { width: 100%; } }
+    </style>
+</head>
+<body>
+
+    <!-- --- HEADER (AAPKA WALA) --- -->
+    <header class="header">
+        <div class="desktop-brands">
+            <button class="brand-btn-main" id="dtBrandBtn">Brands <i class="fas fa-gem"></i></button>
+            <div class="dropdown-menu" id="dtDropdown">
+                <div class="brand-item">Khaadi Jewelry <i class="fas fa-chevron-right"></i><div class="submenu"><a href="khadi orignal.html">Original</a><a href="khaadisemi.html">Semi-Precious</a><a href="khaadiartifical.html">Artificial</a></div></div>
+                <div class="brand-item">Damas <i class="fas fa-chevron-right"></i><div class="submenu"><a href="dama original.html">Original</a><a href="dama semi .html">Semi-Precious</a><a href="dama atifical.html">Artificial</a></div></div>
+                <div class="brand-item">Tesoro <i class="fas fa-chevron-right"></i><div class="submenu"><a href="tesoro original.html">Original</a><a href="tesoro semii.html">Semi-Precious</a><a href="tesoro artificial.html">Artificial</a></div></div>
+                <div class="brand-item">Almas <i class="fas fa-chevron-right"></i><div class="submenu"><a href="almas original.html">Original</a><a href="almas semii.html">Semi-Precious</a><a href="almas artificial.html">Artificial</a></div></div>
+                <div class="brand-item">Hanif Jewellers <i class="fas fa-chevron-right"></i><div class="submenu"><a href="hanif original.html">Original</a><a href="hanif semii.html">Semi-Precious</a><a href="hanif artificial.html">Artificial</a></div></div>
+            </div>
+        </div>
+
+        <button class="mobile-toggle" id="mobMenuBtn"><i class="fas fa-bars"></i></button>
+
+        <div class="logo">
+            <img src="logo.jpeg" alt="Gold Logo" onerror="this.src='https://via.placeholder.com/120x50/000000/D4AF37?text=LOGO'">
+        </div>
+
+        <div class="header-right-icons">
+            <a href="index.html" title="Home"><i class="fas fa-home"></i></a>
+            <a href="ash aoutus.html.html" title="About"><i class="fas fa-info-circle"></i></a>
+            <a href="contactusash (1) (1).html" title="Contact"><i class="fas fa-phone"></i></a>
+            <a href="ash feedback.html.html" title="Feedback"><i class="fas fa-comment-dots"></i></a>
+            <div class="cart-wrapper" id="cartToggleBtn">
+                <i class="fas fa-shopping-cart"></i><span class="cart-count">0</span>
+            </div>
+        </div>
+
+        <nav class="mobile-nav" id="mobileNav">
+            <a href="index.html" class="nav-link-mob">Home</a>
+            <div class="mob-brand-header" id="mobBrandToggle">
+                <span>OUR 5 BRANDS</span> <i class="fas fa-chevron-down"></i>
+            </div>
+            <div class="mob-brand-list" id="mobBrandList">
+                <div class="mob-brand-item"><strong>Khaadi Jewelry</strong><div class="mob-cat-links"><a href="khadi orignal.html">Original</a><a href="khaadisemi.html">Semi</a><a href="khaadiartifical.html">Artificial</a></div></div>
+                <div class="mob-brand-item"><strong>Damas</strong><div class="mob-cat-links"><a href="dama original.html">Original</a><a href="dama semi .html">Semi</a><a href="dama atifical.html">Artificial</a></div></div>
+            <div class="mob-brand-item"><strong>Tesoro</strong><div class="mob-cat-links"><a href="tesoro original.html">Original</a><a href="tesoro semii.html">Semi</a><a href="tesoro artificial.html">Artificial</a></div></div>
+                <div class="mob-brand-item"><strong>Almas</strong><div class="mob-cat-links"><a href="almas original.html">Original</a><a href="almas semii.html">Semi</a><a href="almas artificial.html">Artificial</a></div></div>
+                <div class="mob-brand-item"><strong>Hanif Jewellers</strong><div class="mob-cat-links"><a href="hanif original.html">Original</a><a href="hanif semii.html">Semi</a><a href="hanif artificial.html">Artificial</a></div></div>
+               
+            </div>
+            <a href="ash aoutus.html.html" class="nav-link-mob">About Us</a>
+            <a href="contactusash (1) (1).html" class="nav-link-mob">Contact Us</a>
+            <a href="ash feedback.html.html" class="nav-link-mob">Feedback</a>
+            <a href="ash order.html" class="nav-link-mob" id="mobCartBtn">My Cart</a>
+        </nav>
+    </header>
+
+    <!-- --- 12 PRODUCTS --- -->
+    <div class="product-grid" id="productGrid"></div>
+
+    <!-- --- FOOTER (AAPKA WALA) --- -->
+    <footer class="gold-footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4">
+                    <h2 class="logo">💎 Pascal imitation jwellary</h2>
+                    <p>Timeless elegance with handcrafted jewelry pieces designed to shine forever.</p>
+                </div>
+                <div class="col-md-4">
+                    <h5>Explore</h5>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="ash aoutus.html.html">about us</a></li>
+                        <li><a href="ash feedback.html.html">feedback</a></li>
+                        <li><a href="contactusash (1) (1).html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-4">
+                    <h5>Contact</h5>
+                    <p>📍 Pakistan</p>
+                    <p>📞 +92 300 0000000</p>
+                    <p>✉️ info@Pascalimitationjwellars.com</p>
+                </div>
+            </div>
+            <hr>
+            <p class="text-center">© 2026 Pascal imitation jwellars . All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <!-- --- CART & MODALS --- -->
+    <div class="cart-drawer" id="cartDrawer">
+        <h2 style="border-bottom: 2px solid var(--gold); padding-bottom: 10px;">Your Bag <span id="closeCart" style="float:right; cursor:pointer;">&times;</span></h2>
+        <div id="cartItems" style="flex:1; overflow-y:auto; margin-top:15px;"></div>
+        <div style="border-top: 1px solid #333; padding-top: 15px;">
+            <div style="display:flex; justify-content:space-between; font-size:1.4rem;">
+                <span>Total:</span> <span id="cartTotal">$0</span>
+            </div>
+            <button class="btn-view" id="checkoutBtn" style="margin-top: 20px;">Checkout</button>
+        </div>
+    </div>
+
+    <div class="modal" id="pModal">
+        <div class="modal-content">
+            <span id="closeModal" style="float:right; cursor:pointer; font-size:2rem;">&times;</span>
+            <img id="mImg" src="" style="width:100%; border-radius:10px; height:240px; object-fit:cover;">
+            <h2 id="mTitle" style="margin:15px 0; color:var(--gold);"></h2>
+            <div id="mSizes" style="margin-bottom:15px;"></div>
+            <h3 id="mPrice"></h3>
+            <button class="btn-view" id="addConfirmBtn">Add to Bag</button>
+        </div>
+    </div>
+
+    <script>
+        // --- 12 PRODUCTS DATA ---
+        const products = [
+            { id: 1, name: "Khaadi Royal Choker", price: 150, img: "https://i.pinimg.com/736x/6d/3e/cf/6d3ecf296b5f883d883d0ed5d690bc9e.jpg", sizes: ["S", "M", "L"], sPrice: {"S":0, "M":15, "L":25} },
+            { id: 2, name: "Emerald Flower Ring", price: 55, img: "https://i.pinimg.com/736x/a3/ca/d0/a3cad01a7063323d51edcc56a7502838.jpg",  sizes: ["S", "M", "L"], sPrice: {"S":0, "M":15, "L":25} },
+            { id: 3, name: "Gold Plated Studs", price: 35, img: "https://i.pinimg.com/736x/dd/b5/ee/ddb5ee3e2b3a2472bd3e28dad57910e6.jpg",  sizes: ["S", "M", "L"], sPrice: {"S":0, "M":15, "L":25} },
+            { id: 4, name: "Pascal Bridal Set", price: 280, img: "https://i.pinimg.com/736x/16/a1/19/16a1197347709d0772fda7b610dd1373.jpg",  sizes: ["S", "M", "L"], sPrice: {"S":0, "M":15, "L":25} },
+            { id: 5, name: "Antique Cuff Bangle", price: 75, img: "https://i.pinimg.com/736x/7a/1a/ae/7a1aae71d9b26c547f75c6e9d8a6837c.jpg",  sizes: ["S", "M", "L"], sPrice: {"S":0, "M":15, "L":25} },
+            { id: 6, name: "Ruby Drop Earrings", price: 65, img:"https://i.pinimg.com/1200x/72/8e/cb/728ecb3677bf6496295d93f12e801367.jpg",  sizes: ["S", "M", "L"], sPrice: {"S":0, "M":15, "L":25} },
+            { id: 7, name: "Pearl Infused Mala", price: 120, img: "https://i.pinimg.com/1200x/77/09/35/770935f8c7515868035a0b364c80bd1f.jpg",  sizes: ["S", "M", "L"], sPrice: {"S":0, "M":15, "L":25} },
+            { id: 8, name: "Designer Maang Tikka", price: 45, img: "https://i.pinimg.com/736x/12/ec/7d/12ec7d071ef633547c0e45ce97b0e413.jpg",  sizes: ["S", "M", "L"], sPrice: {"S":0, "M":15, "L":25} },
+            { id: 9, name: "Victorian Jhumkas", price: 85, img: "https://i.pinimg.com/736x/b5/f6/89/b5f68925611d6d6ffec122b7eebf95bb.jpg",  sizes: ["S", "M", "L"], sPrice: {"S":0, "M":15, "L":25} },
+            { id: 10, name: "Zircon Cocktail Ring", price: 90, img: "https://i.pinimg.com/1200x/a0/29/6e/a0296e6bb6df0d833eff1c7f277936b2.jpg", sizes: ["S", "M", "L"], sPrice: {"S":0, "M":15, "L":25} },
+            { id: 11, name: "Pascal Heavy Pendant", price: 110, img: "https://i.pinimg.com/736x/bc/48/35/bc48351ef8dbd4cf643227bfb6219408.jpg",  sizes: ["S", "M", "L"], sPrice: {"S":0, "M":15, "L":25} },
+            { id: 12, name: "Elegant Gold Band", price: 40, img: "https://i.pinimg.com/736x/14/44/fd/1444fdf4625804db484ae4eb7a65732d.jpg",  sizes: ["S", "M", "L"], sPrice: {"S":0, "M":15, "L":25} },
+        ];
+
+        let cart = [];
+        let selectedProduct = null;
+        let selectedSize = "";
+
+        // --- RENDER PRODUCTS ---
+        function render() {
+            const grid = document.getElementById('productGrid');
+            products.forEach(p => {
+                grid.innerHTML += `
+                    <div class="product-card" onclick="openModal(${p.id})">
+                        <img src="${p.img}">
+                        <div class="p-info">
+                            <div class="p-title">${p.name}</div>
+                            <div class="p-price">$${p.price}</div>
+                            <button class="btn-view">View Details</button>
+                        </div>
+                    </div>`;
+            });
+        }
+
+        // --- HEADER & MENU LOGIC (AAPKA WALA) ---
+        const dtBtn = document.getElementById('dtBrandBtn');
+        const dtMenu = document.getElementById('dtDropdown');
+        dtBtn.addEventListener('click', (e) => { e.stopPropagation(); dtMenu.classList.toggle('active'); });
+
+        const mobBtn = document.getElementById('mobMenuBtn');
+        const mobNav = document.getElementById('mobileNav');
+        mobBtn.addEventListener('click', (e) => { e.stopPropagation(); mobNav.classList.toggle('active'); });
+
+        const mobBrandToggle = document.getElementById('mobBrandToggle');
+        const mobBrandList = document.getElementById('mobBrandList');
+        mobBrandToggle.addEventListener('click', (e) => {
+            e.stopPropagation();
+            mobBrandList.classList.toggle('open');
+        });
+
+        document.addEventListener('click', () => {
+            dtMenu.classList.remove('active');
+            mobNav.classList.remove('active');
+        });
+
+        // --- CART SYSTEM LOGIC ---
+        function openModal(id) {
+            selectedProduct = products.find(p => p.id === id);
+            selectedSize = selectedProduct.sizes[0];
+            document.getElementById('mImg').src = selectedProduct.img;
+            document.getElementById('mTitle').innerText = selectedProduct.name;
+            const szDiv = document.getElementById('mSizes');
+            szDiv.innerHTML = 'Size: ';
+            selectedProduct.sizes.forEach(s => {
+                szDiv.innerHTML += `<span class="size-btn ${s===selectedSize?'active':''}" onclick="changeSize(this, '${s}')">${s}</span>`;
+            });
+            updatePrice();
+            document.getElementById('pModal').classList.add('active');
+        }
+
+        function changeSize(el, s) {
+            selectedSize = s;
+            document.querySelectorAll('.size-btn').forEach(b => b.classList.remove('active'));
+            el.classList.add('active');
+            updatePrice();
+        }
+
+        function updatePrice() {
+            const final = selectedProduct.price + selectedProduct.sPrice[selectedSize];
+            document.getElementById('mPrice').innerText = `Price: $${final}`;
+        }
+
+        document.getElementById('addConfirmBtn').onclick = () => {
+            const final = selectedProduct.price + selectedProduct.sPrice[selectedSize];
+            cart.push({ ...selectedProduct, finalPrice: final, size: selectedSize });
+            updateCart();
+            document.getElementById('pModal').classList.remove('active');
+        };
+
+        function updateCart() {
+            const cont = document.getElementById('cartItems');
+            document.querySelectorAll('.cart-count').forEach(c => c.innerText = cart.length);
+            cont.innerHTML = '';
+            let total = 0;
+            cart.forEach((item, i) => {
+                total += item.finalPrice;
+                cont.innerHTML += `<div class="cart-item">
+                    <img src="${item.img}">
+                    <div style="flex:1"><div>${item.name} (${item.size})</div><div style="color:gold">$${item.finalPrice}</div></div>
+                    <i class="fas fa-trash" onclick="cart.splice(${i},1); updateCart();" style="cursor:pointer; color:red"></i>
+                </div>`;
+            });
+            document.getElementById('cartTotal').innerText = `$${total}`;
+        }
+
+        document.getElementById('cartToggleBtn').onclick = () => document.getElementById('cartDrawer').classList.add('open');
+        document.getElementById('mobCartBtn').onclick = () => document.getElementById('cartDrawer').classList.add('open');
+        document.getElementById('closeCart').onclick = () => document.getElementById('cartDrawer').classList.remove('open');
+        document.getElementById('closeModal').onclick = () => document.getElementById('pModal').classList.remove('active');
+        document.getElementById('checkoutBtn').onclick = () => { if(cart.length>0) { alert("Order Placed!"); cart=[]; updateCart(); document.getElementById('cartDrawer').classList.remove('open'); } };
+
+        render();
+    </script>
+</body>
+</html>

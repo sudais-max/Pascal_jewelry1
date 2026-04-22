@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Premium Ring Customizer - Pascal Jewellery</title>
+    
+    <!-- External Fonts & Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Montserrat:wght@300;400;600&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* --- AAPKA BHEJA HUA HEADER CSS (EXACT) --- */
+        :root {
+            --gold: #D4AF37;
+            --black: #000000;
+            --dark-grey: #1a1a1a;
+            --white: #ffffff;
+            --silver: #95a5a6;
+            --platinum: #bdc3c7;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body { 
+            background-color: #f0f2f5; 
+            color: var(--black); 
+            font-family: 'Poppins', sans-serif;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 4%;
+            background: var(--black);
+            border-bottom: 2px solid var(--gold);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            font-family: 'Playfair Display', serif;
+        }
+
+        .brand-btn-main {
+            background: var(--gold); color: var(--black); padding: 10px 20px;
+            border: none; border-radius: 4px; cursor: pointer; font-weight: bold;
+            display: flex; align-items: center; gap: 8px; text-transform: uppercase;
+        }
+        .brand-btn-main:hover { background: var(--white); color: var(--black); }
+
+        .dropdown-menu {
+            display: none; position: absolute; top: 110%; left: 0;
+            background: var(--black); min-width: 260px; border: 1px solid var(--gold);
+            box-shadow: 0 10px 30px rgba(212, 175, 55, 0.3);
+        }
+        .dropdown-menu.active { display: block; }
+
+        .brand-item {
+            position: relative; padding: 15px 20px; border-bottom: 1px solid #333;
+            cursor: pointer; display: flex; justify-content: space-between; align-items: center;
+            color: var(--gold); transition: 0.3s;
+        }
+        .brand-item:hover { background: var(--gold); color: var(--black); }
+
+        .submenu {
+            display: none; position: absolute; left: 100%; top: -1px;
+            background: var(--black); border: 1px solid var(--gold); min-width: 180px;
+        }
+        .brand-item:hover .submenu { display: block; }
+        .submenu a { 
+            display: block; padding: 12px 15px; color: var(--gold); 
+            text-decoration: none; font-size: 14px; border-bottom: 1px solid #333;
+        }
+        .submenu a:hover { background: var(--white); color: var(--black); }
+
+        .logo { position: absolute; left: 50%; transform: translateX(-50%); }
+        .logo img { height: 55px; display: block; filter: drop-shadow(0 0 5px var(--gold)); }
+
+        .header-right-icons { display: flex; gap: 25px; align-items: center; }
+        .header-right-icons a { color: var(--gold); font-size: 1.4rem; text-decoration: none; transition: 0.3s; }
+        .header-right-icons a:hover { color: var(--white); transform: scale(1.1); }
+
+        .cart-wrapper { position: relative; cursor: pointer; }
+        .cart-count {
+            position: absolute; top: -8px; right: -10px;
+            background: var(--white); color: var(--black); border-radius: 50%;
+            padding: 2px 6px; font-size: 11px; font-weight: bold;
+        }
+
+        .mobile-toggle { display: none; font-size: 28px; cursor: pointer; color: var(--gold); background: none; border: none; }
+
+        .mobile-nav {
+            display: none; position: absolute; top: 100%; left: 0; width: 100%;
+            background: var(--black); flex-direction: column; border-top: 2px solid var(--gold);
+            max-height: 85vh; overflow-y: auto;
+        }
+        .mobile-nav.active { display: flex; }
+
+        .nav-link-mob { padding: 18px 25px; color: var(--gold); text-decoration: none; border-bottom: 1px solid #333; font-weight: bold; text-transform: uppercase; }
+        .nav-link-mob:hover { background: var(--dark-grey); color: var(--white); }
+        
+        .mob-brand-header { padding: 18px 25px; background: var(--dark-grey); color: var(--gold); font-weight: bold; cursor: pointer; display: flex; justify-content: space-between; border-bottom: 1px solid var(--gold); }
+        .mob-brand-list { display: none; background: var(--black); }
+        .mob-brand-list.open { display: block; }
+
+        @media (max-width: 850px) {
+            .desktop-brands, .header-right-icons { display: none; }
+            .mobile-toggle { display: block; }
+            .logo { position: static; transform: none; margin: 0 auto; }
+        }
+
+        /* --- CUSTOMIZER SECTION --- */
+        .customizer-wrapper {
+            flex: 1; padding: 40px 20px; display: flex; justify-content: center; align-items: center;
+        }
+
+        .main-container {
+            display: flex; flex-wrap: wrap; background: white; max-width: 1100px;
+            width: 100%; border-radius: 20px; box-shadow: 0 15px 50px rgba(0,0,0,0.15);
+            overflow: hidden;
+        }
+
+        .preview-section {
+            flex: 1.2; min-width: 350px; background: #fff; display: flex;
+            flex-direction: column; align-items: center; justify-content: center;
+            padding: 40px; border-right: 1px solid #f0f0f0;
+        }
+
+        .ring-display { width: 100%; height: 400px; display: flex; align-items: center; justify-content: center; }
+        #ring-preview { max-width: 90%; max-height: 90%; object-fit: contain; transition: 0.5s; filter: drop-shadow(0 10px 20px rgba(0,0,0,0.2)); }
+
+        .price-box { background: #1a1a1a; color: white; padding: 15px 30px; border-radius: 50px; font-size: 1.8rem; font-weight: bold; margin-top: 20px; }
+
+        .controls-section { flex: 1; min-width: 350px; padding: 40px; background: #fafafa; }
+        .controls-section h1 { font-size: 1.8rem; border-bottom: 2px solid var(--gold); display: inline-block; padding-bottom: 5px; margin-bottom: 25px; }
+
+        .option-group { margin-bottom: 30px; }
+        .option-group label { display: block; font-weight: 600; margin-bottom: 12px; color: #444; text-transform: uppercase; font-size: 0.85rem; letter-spacing: 1px; }
+
+        .grid-selector { display: grid; grid-template-columns: repeat(auto-fill, minmax(80px, 1fr)); gap: 12px; }
+
+        .item-btn {
+            padding: 12px; border: 2px solid #ddd; border-radius: 12px; cursor: pointer;
+            background: white; text-align: center; transition: 0.3s;
+            display: flex; flex-direction: column; align-items: center; gap: 8px; font-size: 0.8rem;
+        }
+        .item-btn.active { border-color: var(--gold); background: #fffdf5; box-shadow: 0 0 10px rgba(212, 175, 55, 0.2); }
+        .color-dot { width: 25px; height: 25px; border-radius: 50%; border: 1px solid rgba(0,0,0,0.1); }
+
+        .btn-save {
+            width: 100%; padding: 18px; background: #1a1a1a; color: white; border: none;
+            border-radius: 12px; font-size: 1.1rem; font-weight: bold; cursor: pointer; transition: 0.3s;
+        }
+        .btn-save:hover { background: #333; transform: translateY(-2px); }
+        #save-status { color: #27ae60; text-align: center; margin-top: 15px; font-weight: 600; display: none; }
+
+        /* --- FOOTER CSS --- */
+        .gold-footer {
+            background: linear-gradient(to right, #000000, #6f5a1a);
+            color: gold; padding: 50px 0; font-family: Arial; margin-top: 50px;
+        }
+        .gold-footer .logo-f { color: gold; font-size: 22px; font-weight: bold; text-decoration: none; display: block; margin-bottom: 15px; }
+        .gold-footer hr { border: 0.5px solid gold; margin: 30px 0; }
+        .gold-footer .text-center { text-align: center; font-size: 14px; }
+        .container-footer { width: 90%; margin: auto; }
+        .row-footer { display: flex; justify-content: space-between; flex-wrap: wrap; }
+        .col-md-4 { width: 30%; }
+
+        @media (max-width: 850px) {
+            .main-container { flex-direction: column; }
+            .preview-section { border-right: none; border-bottom: 1px solid #eee; }
+            .col-md-4 { width: 100%; margin-bottom: 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- --- HEADER --- -->
+    <header class="header">
+        <div class="desktop-brands">
+            <button class="brand-btn-main" id="dtBrandBtn">Brands <i class="fas fa-gem"></i></button>
+            <div class="dropdown-menu" id="dtDropdown">
+                <div class="brand-item">Khaadi Jewelry <i class="fas fa-chevron-right"></i><div class="submenu"><a href="khadi orignal.html">Original</a><a href="khaadisemi.html">Semi-Precious</a><a href="khaadiartifical.html">Artificial</a></div></div>
+                <div class="brand-item">Damas <i class="fas fa-chevron-right"></i><div class="submenu"><a href="dama original.html">Original</a><a href="dama semi .html">Semi-Precious</a><a href="dama atifical.html">Artificial</a></div></div>
+                <div class="brand-item">Tesoro <i class="fas fa-chevron-right"></i><div class="submenu"><a href="tesoro original.html">Original</a><a href="tesoro semii.html">Semi-Precious</a><a href="tesoro artificial.html">Artificial</a></div></div>
+                <div class="brand-item">Almas <i class="fas fa-chevron-right"></i><div class="submenu"><a href="almas original.html">Original</a><a href="almas semii.html">Semi-Precious</a><a href="almas artificial.html">Artificial</a></div></div>
+                <div class="brand-item">Hanif Jewellers <i class="fas fa-chevron-right"></i><div class="submenu"><a href="hanif original.html">Original</a><a href="hanif semii.html">Semi-Precious</a><a href="hanif artificial.html">Artificial</a></div></div>
+            </div>
+        </div>
+
+        <button class="mobile-toggle" id="mobMenuBtn"><i class="fas fa-bars"></i></button>
+
+        <div class="logo">
+            <img src="logo.jpeg" alt="Gold Logo" onerror="this.src='https://via.placeholder.com/120x50/000000/D4AF37?text=LOGO'">
+        </div>
+
+        <div class="header-right-icons">
+            <a href="index.html" title="Home"><i class="fas fa-home"></i></a>
+            <a href="ash aoutus.html.html" title="About"><i class="fas fa-info-circle"></i></a>
+            <a href="contactusash (1) (1).html" title="Contact"><i class="fas fa-phone"></i></a>
+            <a href="ash feedback.html.html" title="Feedback"><i class="fas fa-comment-dots"></i></a>
+            <div class="cart-wrapper">
+                <a href="ash order.html"><i class="fas fa-shopping-cart"></i><span class="cart-count">0</span></a>
+            </div>
+        </div>
+
+        <nav class="mobile-nav" id="mobileNav">
+            <a href="index.html" class="nav-link-mob">Home</a>
+            <div class="mob-brand-header" id="mobBrandToggle">
+                <span>OUR 5 BRANDS</span> <i class="fas fa-chevron-down"></i>
+            </div>
+            <div class="mob-brand-list" id="mobBrandList">
+                <div class="mob-brand-item"><strong>Khaadi Jewelry</strong><div class="mob-cat-links"><a href="khadi orignal.html">Original</a><a href="khaadisemi.html">Semi</a><a href="khaadiartifical.html">Artificial</a></div></div>
+                <div class="mob-brand-item"><strong>Damas</strong><div class="mob-cat-links"><a href="dama original.html">Original</a><a href="dama semi .html">Semi</a><a href="dama atifical.html">Artificial</a></div></div>
+                <div class="mob-brand-item"><strong>Tesoro</strong><div class="mob-cat-links"><a href="tesoro original.html">Original</a><a href="tesoro semii.html">Semi</a><a href="tesoro artificial.html">Artificial</a></div></div>
+                <div class="mob-brand-item"><strong>Almas</strong><div class="mob-cat-links"><a href="almas original.html">Original</a><a href="almas semii.html">Semi</a><a href="almas artificial.html">Artificial</a></div></div>
+                <div class="mob-brand-item"><strong>Hanif Jewellers</strong><div class="mob-cat-links"><a href="hanif original.html">Original</a><a href="hanif semii.html">Semi</a><a href="hanif artificial.html">Artificial</a></div></div>
+            </div>
+            <a href="ash aoutus.html.html" class="nav-link-mob">About Us</a>
+            <a href="contactusash (1) (1).html" class="nav-link-mob">Contact Us</a>
+            <a href="ash feedback.html.html" class="nav-link-mob">Feedback</a>
+            <a href="ash order.html" class="nav-link-mob">My Cart</a>
+        </nav>
+    </header>
+
+    <!-- --- CUSTOMIZER MAIN --- -->
+    <main class="customizer-wrapper">
+        <div class="main-container">
+            <div class="preview-section">
+                <h2 id="display-title">Gold Round Ring</h2>
+                <div class="ring-display">
+                    <img id="ring-preview" src="" alt="Ring Preview">
+                </div>
+                <div class="price-box">Rs. <span id="total-price">0</span></div>
+                <p id="design-info" style="margin-top:15px; color:#777;"></p>
+            </div>
+
+            <div class="controls-section">
+                <h1>Customize Ring</h1>
+                <div class="option-group">
+                    <label>1. Select Metal</label>
+                    <div class="grid-selector">
+                        <div class="item-btn metal-btn" data-metal="gold" data-price="95000">
+                            <div class="color-dot" style="background: var(--gold);"></div> Gold
+                        </div>
+                        <div class="item-btn metal-btn" data-metal="silver" data-price="18000">
+                            <div class="color-dot" style="background: var(--silver);"></div> Silver
+                        </div>
+                        <div class="item-btn metal-btn" data-metal="platinum" data-price="140000">
+                            <div class="color-dot" style="background: var(--platinum);"></div> Platinum
+                        </div>
+                    </div>
+                </div>
+
+                <div class="option-group">
+                    <label>2. Diamond Shape</label>
+                    <div class="grid-selector">
+                        <div class="item-btn shape-btn" data-shape="round" data-price="60000">
+                            <i class="fas fa-circle"></i> Round
+                        </div>
+                        <div class="item-btn shape-btn" data-shape="heart" data-price="75000">
+                            <i class="fas fa-heart"></i> Heart
+                        </div>
+                        <div class="item-btn shape-btn" data-shape="square" data-price="65000">
+                            <i class="fas fa-square"></i> Square
+                        </div>
+                        <div class="item-btn shape-btn" data-shape="oval" data-price="70000">
+                            <i class="fas fa-egg"></i> Oval
+                        </div>
+                    </div>
+                </div>
+
+                <div class="option-group">
+                    <label>3. Ring Size (US)</label>
+                    <select id="ring-size" style="width: 100%; padding: 12px; border-radius: 10px; border: 2px solid #ddd;">
+                        <option value="5" data-scale="0.85" data-extra="0">Size 5 (Extra Small)</option>
+                        <option value="6" data-scale="0.92" data-extra="500">Size 6 (Small)</option>
+                        <option value="7" data-scale="1.0" data-extra="1000" selected>Size 7 (Standard)</option>
+                        <option value="8" data-scale="1.08" data-extra="2000">Size 8 (Large)</option>
+                        <option value="9" data-scale="1.15" data-extra="3500">Size 9 (Extra Large)</option>
+                    </select>
+                </div>
+
+                <button class="btn-save" id="saveBtn">SAVE DESIGN</button>
+                <div id="save-status"><i class="fas fa-heart"></i> Saved to your wishlist!</div>
+            </div>
+        </div>
+    </main>
+
+    <!-- --- FOOTER --- -->
+    <footer class="gold-footer">
+        <div class="container-footer">
+            <div class="row-footer">
+                <div class="col-md-4">
+                    <a href="#" class="logo-f">💎 Pascal imitation jwellary</a>
+                    <p>Timeless elegance with handcrafted jewelry pieces designed to shine forever.</p>
+                </div>
+                <div class="col-md-4">
+                    <h5>Explore</h5>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="ash aoutus.html.html">about us</a></li>
+                        <li><a href="ash feedback.html.html">feedback</a></li>
+                        <li><a href="contactusash (1) (1).html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-4">
+                    <h5>Contact</h5>
+                    <p>📍 Pakistan</p>
+                    <p>📞 +92 300 0000000</p>
+                    <p>✉️ info@Pascalimitationjwellars.com</p>
+                </div>
+            </div>
+            <hr>
+            <p class="text-center">© 2026 Pascal imitation jwellars . All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // --- Header Mobile Logic ---
+        const dtBtn = document.getElementById('dtBrandBtn');
+        const dtMenu = document.getElementById('dtDropdown');
+        dtBtn.addEventListener('click', (e) => { e.stopPropagation(); dtMenu.classList.toggle('active'); });
+
+        const mobBtn = document.getElementById('mobMenuBtn');
+        const mobNav = document.getElementById('mobileNav');
+        mobBtn.addEventListener('click', (e) => { e.stopPropagation(); mobNav.classList.toggle('active'); });
+
+        const mobBrandToggle = document.getElementById('mobBrandToggle');
+        const mobBrandList = document.getElementById('mobBrandList');
+        mobBrandToggle.addEventListener('click', (e) => {
+            e.stopPropagation();
+            mobBrandList.classList.toggle('open');
+        });
+
+        document.addEventListener('click', () => {
+            dtMenu.classList.remove('active');
+            mobNav.classList.remove('active');
+        });
+
+        // --- Customizer Functionality ---
+        const ringDatabase = {
+            'gold-round': "https://i.pinimg.com/736x/64/62/91/6462913b7c5397f10b3e8e02e535fcad.jpg",
+            'gold-heart': "https://i.pinimg.com/1200x/d3/bb/2d/d3bb2ded3a1aa6240792dc6abbf995a4.jpg",
+            'gold-square': "https://i.pinimg.com/1200x/f7/e8/1b/f7e81b7fd537dfc9038650c7e3b77beb.jpg",
+            'gold-oval':"https://i.pinimg.com/736x/9b/bf/1a/9bbf1a2d5fb870da545ce1475e4ea856.jpg",
+            'silver-round': "https://i.pinimg.com/736x/33/33/59/333359dbcdcb858a712f672c9d3a0347.jpg",
+            'silver-heart': "https://i.pinimg.com/736x/9b/70/8b/9b708b118523f1ca0dabfd079c4b13d3.jpg",
+            'silver-square': "https://i.pinimg.com/1200x/c6/3e/99/c63e997a1206d31f276dcbb5d1ad1e43.jpg",
+            'silver-oval': "https://i.pinimg.com/736x/c3/8d/04/c38d04b5fefa01147393dc05820c2b5f.jpg",
+            'platinum-round':"https://i.pinimg.com/736x/a6/70/c2/a670c216ed3332fd2bacc006fe1d04cb.jpg",
+            'platinum-heart': "https://i.pinimg.com/736x/c5/be/a2/c5bea2e64c58a0f8dc8ec366f748ea3b.jpg",
+            'platinum-square': "https://i.pinimg.com/736x/c3/35/48/c335480e2cc2456a3775244153fca920.jpg",
+            'platinum-oval': "https://i.pinimg.com/736x/c1/14/66/c1146652acdec9193473d86fa2376aaa.jpg",
+        };
+
+        // State Variables
+        let currentMetal = 'gold', currentShape = 'round', metalPrice = 95000, shapePrice = 60000, sizeExtra = 1000, imgScale = 1.0;
+        
+        const ringImg = document.getElementById('ring-preview');
+        const priceDisplay = document.getElementById('total-price');
+        const sizeSelect = document.getElementById('ring-size');
+        const displayTitle = document.getElementById('display-title');
+        const designInfo = document.getElementById('design-info');
+
+        function updateUI() {
+            const key = `${currentMetal}-${currentShape}`;
+            ringImg.src = ringDatabase[key] || "";
+            ringImg.style.transform = `scale(${imgScale})`;
+            const total = metalPrice + shapePrice + sizeExtra;
+            priceDisplay.innerText = total.toLocaleString();
+            displayTitle.innerText = `${currentMetal.toUpperCase()} ${currentShape.toUpperCase()} RING`;
+            designInfo.innerText = `Premium ${currentMetal} band with ${currentShape} diamond.`;
+        }
+
+        // Metal Selection
+        document.querySelectorAll('.metal-btn').forEach(btn => btn.addEventListener('click', () => {
+            document.querySelectorAll('.metal-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            currentMetal = btn.dataset.metal;
+            metalPrice = parseInt(btn.dataset.price);
+            updateUI();
+        }));
+
+        // Shape Selection
+        document.querySelectorAll('.shape-btn').forEach(btn => btn.addEventListener('click', () => {
+            document.querySelectorAll('.shape-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            currentShape = btn.dataset.shape;
+            shapePrice = parseInt(btn.dataset.price);
+            updateUI();
+        }));
+
+        // Size Selection
+        sizeSelect.addEventListener('change', () => {
+            const opt = sizeSelect.options[sizeSelect.selectedIndex];
+            sizeExtra = parseInt(opt.dataset.extra);
+            imgScale = parseFloat(opt.dataset.scale);
+            updateUI();
+        });
+
+        // --- THE FIX: RELIABLE LOCAL STORAGE LOGIC ---
+        const saveBtn = document.getElementById('saveBtn');
+        const statusMsg = document.getElementById('save-status');
+
+        saveBtn.addEventListener('click', () => {
+            const design = {
+                metal: currentMetal,
+                shape: currentShape,
+                size: sizeSelect.value
+            };
+            // Save as JSON string
+            localStorage.setItem('pascal_saved_design', JSON.stringify(design));
+            
+            statusMsg.style.display = 'block';
+            setTimeout(() => statusMsg.style.display = 'none', 3000);
+            console.log("Design Saved:", design);
+        });
+
+        // --- RELIABLE LOAD ON STARTUP ---
+        function loadSavedDesign() {
+            const data = localStorage.getItem('pascal_saved_design');
+            if (data) {
+                const saved = JSON.parse(data);
+                currentMetal = saved.metal;
+                currentShape = saved.shape;
+                sizeSelect.value = saved.size;
+
+                console.log("Loading Saved Design...", saved);
+            }
+
+            // Important: After loading variables, we MUST find the correct buttons 
+            // and apply the 'active' class, and update their prices.
+            const mBtn = document.querySelector(`.metal-btn[data-metal="${currentMetal}"]`);
+            const sBtn = document.querySelector(`.shape-btn[data-shape="${currentShape}"]`);
+
+            if (mBtn) {
+                mBtn.classList.add('active');
+                metalPrice = parseInt(mBtn.dataset.price);
+            }
+            if (sBtn) {
+                sBtn.classList.add('active');
+                shapePrice = parseInt(sBtn.dataset.price);
+            }
+
+            // Sync size extra and scale
+            const opt = sizeSelect.options[sizeSelect.selectedIndex];
+            sizeExtra = parseInt(opt.dataset.extra);
+            imgScale = parseFloat(opt.dataset.scale);
+
+            updateUI();
+        }
+
+        // Run load on window load
+        window.onload = loadSavedDesign;
+    </script>
+</body>
+</html>

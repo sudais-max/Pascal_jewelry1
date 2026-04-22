@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>pascal jwellary</title>
+   
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<link rel="stylesheet" href="index.css">
+<script src="index.js"></script>
+  
+
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <link rel="stylesheet" href="home.css">
+</head>
+<style>
+  .slider{
+     width: 100%;
+  height: 500px;
+  object-fit: cover;
+
+}
+@media (max-width: 576px) {
+  .slider {
+    height: 200px;
+  }
+
+  }
+  @media (max-width: 576px) {
+  .header {
+    height: 200px;
+  }
+
+  }
+
+    .carousel-item img {
+      height: 400px;
+      object-fit: cover;
+    }
+
+    @media (max-width: 768px) {
+      .carousel-item img {
+        height: 200px;
+      }
+
+      .carousel-caption h5 {
+        font-size: 14px;
+      }
+    
+      
+
+    }
+    
+   
+    
+</style>
+
+<body>
+  <header class="header">
+        <div class="desktop-brands">
+            <button class="brand-btn-main" id="dtBrandBtn">Brands <i class="fas fa-gem"></i></button>
+            <div class="dropdown-menu" id="dtDropdown">
+                <div class="brand-item">Khaadi Jewelry <i class="fas fa-chevron-right"></i><div class="submenu"><a href="khadi orignal.html">Original</a><a href="khaadisemi.html">Semi-Precious</a><a href="khaadiartifical.html">Artificial</a></div></div>
+                <div class="brand-item">Damas <i class="fas fa-chevron-right"></i><div class="submenu"><a href="dama original.html">Original</a><a href="dama semi .html">Semi-Precious</a><a href="dama atifical.html">Artificial</a></div></div>
+                <div class="brand-item">Tesoro <i class="fas fa-chevron-right"></i><div class="submenu"><a href="tesoro original.html">Original</a><a href="tesoro semii.html">Semi-Precious</a><a href="tesoro artificial.html">Artificial</a></div></div>
+                <div class="brand-item">Almas <i class="fas fa-chevron-right"></i><div class="submenu"><a href="almas original.html">Original</a><a href="almas semii.html">Semi-Precious</a><a href="almas artificial.html">Artificial</a></div></div>
+                <div class="brand-item">Hanif Jewellers <i class="fas fa-chevron-right"></i><div class="submenu"><a href="hanif original.html">Original</a><a href="hanif semii.html">Semi-Precious</a><a href="hanif artificial.html">Artificial</a></div></div>
+                
+            </div>
+        </div>
+
+        <button class="mobile-toggle" id="mobMenuBtn"><i class="fas fa-bars"></i></button>
+
+        <div class="logo">
+            <img src="logo.jpeg" alt="Gold Logo" onerror="this.src='https://via.placeholder.com/120x50/000000/D4AF37?text=GOLD+LOGO'">
+        </div>
+
+        <div class="header-right-icons">
+            <a href="index.html" title="Home"><i class="fas fa-home"></i></a>
+            <a href="ash aoutus.html.html" title="About"><i class="fas fa-info-circle"></i></a>
+            <a href="contactusash (1) (1).html" title="Contact"><i class="fas fa-phone"></i></a>
+            <a href="ash feedback.html.html" title="Feedback"><i class="fas fa-comment-dots"></i></a>
+            <div class="cart-wrapper">
+                <a href="ash order.html"><i class="fas fa-shopping-cart"></i><span class="cart-count">0</span></a>
+            </div>
+        </div>
+
+        <nav class="mobile-nav" id="mobileNav">
+            <a href="index.html" class="nav-link-mob">Home</a>
+            
+            <div class="mob-brand-header" id="mobBrandToggle">
+                <span>OUR 5 BRANDS</span> <i class="fas fa-chevron-down"></i>
+            </div>
+            <div class="mob-brand-list" id="mobBrandList">
+                <div class="mob-brand-item"><strong>Khaadi Jewelry</strong><div class="mob-cat-links"><a href="khadi orignal.html">Original</a><a href="khaadisemi.html">Semi</a><a href="khaadiartifical.html">Artificial</a></div></div>
+                <div class="mob-brand-item"><strong>Damas</strong><div class="mob-cat-links"><a href="dama original.html">Original</a><a href="dama semi .html">Semi</a><a href="dama atifical.html">Artificial</a></div></div>
+                <div class="mob-brand-item"><strong>Tesoro</strong><div class="mob-cat-links"><a href="tesoro original.html">Original</a><a href="tesoro semii.html">Semi</a><a href="tesoro artificial.html">Artificial</a></div></div>
+                <div class="mob-brand-item"><strong>Almas</strong><div class="mob-cat-links"><a href="almas original.html">Original</a><a href="almas semii.html">Semi</a><a href="almas artificial.html">Artificial</a></div></div>
+                <div class="mob-brand-item"><strong>Hanif Jewellers</strong><div class="mob-cat-links"><a href="hanif original.html">Original</a><a href="hanif semii.html">Semi</a><a href="hanif artificial.html">Artificial</a></div></div>
+               
+            </div>
+
+            <a href="ash aoutus.html.html" class="nav-link-mob">About Us</a>
+            <a href="contactusash (1) (1).html" class="nav-link-mob">Contact Us</a>
+            <a href="ash feedback.html.html" class="nav-link-mob">Feedback</a>
+            <a href="ash order.html" class="nav-link-mob">My Cart</a>
+        </nav>
+    </header>
+
+
+
+
+    
+
+  
+
+
+
+
+<main class="container mt-4">
+
+  <div id="carouselExampleCaptions" class="carousel slide" data-bs-ride="carousel">
+
+    <!-- Indicators -->
+    <div class="carousel-indicators">
+      <button type="button" data-bs-slide-to="0" data-bs-target="#carouselExampleCaptions" class="active"></button>
+      <button type="button" data-bs-slide-to="1" data-bs-target="#carouselExampleCaptions"></button>
+      <button type="button" data-bs-slide-to="2" data-bs-target="#carouselExampleCaptions"></button>
+    </div>
+
+    <!-- Slides -->
+    <div class="carousel-inner">
+
+      <div class="carousel-item active">
+        <img src="ring.jpg" class="d-block w-100" alt="ring">
+        <div class="carousel-caption">
+          <h5>Coming Soon This Jewelry Product</h5>
+        </div>
+      </div>
+
+      <div class="carousel-item">
+        <img src="iiii.jpg" class="d-block w-100" alt="slide2">
+        <div class="carousel-caption">
+          <h2 ></h2>
+        </div>
+      </div>
+
+      <div class="carousel-item">
+        <img src="aaa.jpeg" class="d-block w-100" alt="slide3">
+        <div class="carousel-caption">
+          <h2></h2>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Controls -->
+    <button class="carousel-control-prev" data-bs-target="#carouselExampleCaptions" data-bs-slide="prev">
+      <span class="carousel-control-prev-icon"></span>
+    </button>
+
+    <button class="carousel-control-next" data-bs-target="#carouselExampleCaptions" data-bs-slide="next">
+      <span class="carousel-control-next-icon"></span>
+    </button>
+
+  </div>
+
+</main>
+
+ 
+<!-- slider khtam hora ha... -->
+ <section class="product-section container">
+
+  <h2 class="text-center mb-4">Our Products</h2>
+
+  <div class="product-grid">
+
+    <div class="product-card">
+      <img src="https://i.pinimg.com/1200x/1a/af/25/1aaf2559cca723ee52a7e86a55976cd6.jpg">
+      <div class="overlay">
+        <a href="product 1.html" class="view-btn">View Product</a>
+      </div>
+      <div class="product-info">
+        <h6>Set</h6>
+        <p>Rs. 2,50000</p>
+      </div>
+    </div>
+
+    <div class="product-card">
+      <img src="https://i.pinimg.com/736x/ce/b2/a3/ceb2a37b247576a78a796c780ca363c0.jpg">
+      <div class="overlay">
+        <a href="product2.html" class="view-btn">View Product</a>
+      </div>
+      <div class="product-info">
+        <h6>Cuff</h6>
+        <p>Rs. 50000</p>
+      </div>
+    </div>
+
+    <div class="product-card">
+      <img src="https://i.pinimg.com/736x/59/ef/4d/59ef4dcb483aaf01fff29488a2c763ab.jpg">
+      <div class="overlay">
+        <a href="product3.html" class="view-btn">View Product</a>
+      </div>
+      <div class="product-info">
+        <h6>Set</h6>
+        <p>Rs. 1,80000</p>
+      </div>
+    </div>
+
+    <div class="product-card">
+      <img src="https://saifeel.com/cdn/shop/products/Golden-Hoop-Earrings-878.jpg?v=1678542622">
+      <div class="overlay">
+        <a href="product4.html" class="view-btn">View Product</a>
+      </div>
+      <div class="product-info">
+        <h6>Earrings</h6>
+        <p>Rs. 120000</p>
+      </div>
+    </div>
+
+  </div>
+
+</section>
+ 
+
+
+
+<!-- HERO -->
+<section class="hero">
+  <div class="container">
+    <div class="hero-content">
+      <h1>Design Your Own Ring</h1>
+      <p>A fully custom made Moissanite engagement ring made for you in 4–6 weeks.</p>
+      <a href="ring.html">
+        <button class="btn btn-gold">Start Designing</button>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="features">
+  <div class="container">
+    <p>Certifications and Our</p>
+    <h2>Lifetime Guarantees</h2>
+
+    <div class="row mt-5">
+
+      <div class="col-md-3 feature-box">
+        <img src="card6.jpg">
+        <h5>Ethically Sourced</h5>
+        <p>Lab grown provides less impact on environment.</p>
+      </div>
+
+      <div class="col-md-3 feature-box">
+        <img src="https://images.unsplash.com/photo-1611591437281-460bfbe1220a">
+        <h5>GRA Certified</h5>
+        <p>International certification with every purchase.</p>
+      </div>
+
+      <div class="col-md-3 feature-box">
+        <img src="https://images.unsplash.com/photo-1602752250015-52934bc45613">
+        <h5>Lifetime Warranty</h5>
+        <p>Free repairs and resizing for lifetime.</p>
+      </div>
+
+      <div class="col-md-3 feature-box">
+        <img src="https://images.unsplash.com/photo-1617038260897-41a1f14a8ca0">
+        <h5>Brighter Than Diamond</h5>
+        <p>More sparkle and shine than real diamond.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+</main>
+<footer class="gold-footer">
+  <div class="container">
+    <div class="row">
+
+      <!-- BRAND -->
+      <div class="col-md-4">
+        <h2 class="logo">💎 Pascal imitation jwellary</h2>
+        <p>Timeless elegance with handcrafted jewelry pieces designed to shine forever.</p>
+      </div>
+
+      <!-- LINKS -->
+      <div class="col-md-4">
+        <h5>Explore</h5>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="ash aoutus.html.html">about us</a></li>
+          <li><a href="ash feedback.html.html">feedback</a></li>
+          <li><a href="contactusash (1) (1).html">Contact</a></li>
+        </ul>
+      </div>
+
+      <!-- CONTACT -->
+      <div class="col-md-4">
+        <h5>Contact</h5>
+        <p>📍 Pakistan</p>
+        <p>📞 +92 300 0000000</p>
+        <p>✉️ info@Pascalimitationjwellars.com</p>
+      </div>
+
+    </div>
+
+    <hr>
+
+    <p class="text-center">© 2026  Pascal imitation jwellars . All Rights Reserved.</p>
+  </div>
+</footer>
+<!-- Floating Menu -->
+<div class="xr-floating-menu" id="xrMenu123">
+
+  <!-- Main Button -->
+  <div class="xr-main-btn" onclick="xrToggleMenu()">
+    <i class="fas fa-plus"></i>
+  </div>
+
+  <!-- Instagram -->
+  <a href="https://www.instagram.com/" target="_blank" class="xr-sub-btn xr-insta">
+    <i class="fa-brands fa-instagram"></i>
+  </a>
+
+  <!-- Map -->
+  <a href="https://www.google.com/maps" target="_blank" class="xr-sub-btn xr-map">
+    <i class="fas fa-location-dot"></i>
+  </a>
+
+  <!-- Email -->
+  <a href="mailto:info@pascal.com" class="xr-sub-btn xr-email">
+    <i class="fas fa-envelope"></i>
+  </a>
+
+  <!-- Top -->
+  <div class="xr-sub-btn xr-top" onclick="xrGoTop()">
+    <i class="fas fa-arrow-up"></i>
+  </div>
+
+</div>
+
+
+
+    <script>
+        // Desktop Dropdown
+        const dtBtn = document.getElementById('dtBrandBtn');
+        const dtMenu = document.getElementById('dtDropdown');
+        dtBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            dtMenu.classList.toggle('active');
+        });
+
+        // Mobile Main Menu
+        const mobBtn = document.getElementById('mobMenuBtn');
+        const mobNav = document.getElementById('mobileNav');
+        mobBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            mobNav.classList.toggle('active');
+        });
+
+        // Mobile Brand Accordion
+        const mobBrandToggle = document.getElementById('mobBrandToggle');
+        const mobBrandList = document.getElementById('mobBrandList');
+        mobBrandToggle.addEventListener('click', (e) => {
+            e.stopPropagation();
+            mobBrandList.classList.toggle('open');
+            mobBrandToggle.querySelector('.fa-chevron-down').style.transform = 
+                mobBrandList.classList.contains('open') ? 'rotate(180deg)' : 'rotate(0deg)';
+        });
+
+        // Global Close on Click Outside
+        document.addEventListener('click', () => {
+            dtMenu.classList.remove('active');
+            mobNav.classList.remove('active');
+        });
+        function xrToggleMenu() {
+  document.getElementById("xrMenu123").classList.toggle("active");
+}
+
+function xrGoTop() {
+  window.scrollTo({
+    top: 0,
+    behavior: "smooth"
+  });
+}
+    </script>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+<script src="index.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us - Pascal Imitation Jewellery</title>
+    
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Montserrat:wght@300;400;600&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+
+    <style>
+        /* --- AAPKA EXACT ORIGINAL HEADER & FOOTER CSS --- */
+        :root {
+            --gold: #D4AF37;
+            --black: #000000;
+            --dark-grey: #1a1a1a;
+            --white: #ffffff;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body { background-color: var(--black); color: var(--gold); font-family: 'Montserrat', sans-serif; overflow-x: hidden; }
+
+        /* Header Style */
+        .header {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 15px 4%; background: var(--black); border-bottom: 2px solid var(--gold);
+            position: sticky; top: 0; z-index: 1001;
+        }
+
+        .brand-btn-main {
+            background: var(--gold); color: var(--black); padding: 10px 20px;
+            border: none; border-radius: 4px; cursor: pointer; font-weight: bold;
+            display: flex; align-items: center; gap: 8px; text-transform: uppercase;
+        }
+
+        .dropdown-menu {
+            display: none; position: absolute; top: 110%; left: 0;
+            background: var(--black); min-width: 260px; border: 1px solid var(--gold);
+            box-shadow: 0 10px 30px rgba(212, 175, 55, 0.3);
+        }
+        .dropdown-menu.active { display: block; }
+
+        .brand-item {
+            position: relative; padding: 15px 20px; border-bottom: 1px solid #333;
+            cursor: pointer; display: flex; justify-content: space-between; align-items: center;
+            color: var(--gold); transition: 0.3s;
+        }
+        .brand-item:hover { background: var(--gold); color: var(--black); }
+
+        .submenu {
+            display: none; position: absolute; left: 100%; top: -1px;
+            background: var(--black); border: 1px solid var(--gold); min-width: 180px;
+        }
+        .brand-item:hover .submenu { display: block; }
+        .submenu a { display: block; padding: 12px 15px; color: var(--gold); text-decoration: none; border-bottom: 1px solid #333; }
+
+        .logo { position: absolute; left: 50%; transform: translateX(-50%); }
+        .logo img { height: 55px; display: block; filter: drop-shadow(0 0 5px var(--gold)); }
+
+        .header-right-icons { display: flex; gap: 25px; align-items: center; }
+        .header-right-icons a { color: var(--gold); font-size: 1.4rem; text-decoration: none; transition: 0.3s; }
+
+        .cart-wrapper { position: relative; }
+        .cart-count {
+            position: absolute; top: -8px; right: -10px;
+            background: var(--white); color: var(--black); border-radius: 50%;
+            padding: 2px 6px; font-size: 11px; font-weight: bold;
+        }
+
+        /* Mobile Nav */
+        .mobile-toggle { display: none; font-size: 28px; cursor: pointer; color: var(--gold); background: none; border: none; }
+        .mobile-nav {
+            display: none; position: absolute; top: 100%; left: 0; width: 100%;
+            background: var(--black); flex-direction: column; border-top: 2px solid var(--gold);
+            max-height: 85vh; overflow-y: auto; z-index: 1000;
+        }
+        .mobile-nav.active { display: flex; }
+        .nav-link-mob { padding: 18px 25px; color: var(--gold); text-decoration: none; border-bottom: 1px solid #333; font-weight: bold; text-transform: uppercase; }
+        .mob-brand-header { padding: 18px 25px; background: var(--dark-grey); color: var(--gold); font-weight: bold; cursor: pointer; display: flex; justify-content: space-between; border-bottom: 1px solid var(--gold); }
+        .mob-brand-list { display: none; background: var(--black); }
+        .mob-brand-list.open { display: block; }
+        .mob-brand-item { padding: 15px 30px; border-bottom: 1px solid #222; }
+        .mob-brand-item strong { color: var(--white); display: block; margin-bottom: 10px; font-size: 16px; }
+        .mob-cat-links { display: flex; flex-wrap: wrap; gap: 8px; }
+        .mob-cat-links a { font-size: 12px; color: var(--black); background: var(--gold); padding: 5px 12px; border-radius: 2px; text-decoration: none; font-weight: bold; }
+
+        /* --- ABOUT US CONTENT STYLES --- */
+        .hero-container { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -1; overflow: hidden; }
+        .bg-image {
+            width: 100%; height: 100%;
+            background: url('https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?auto=format&fit=crop&q=80&w=2070') center/cover no-repeat;
+            filter: brightness(35%); animation: kenBurns 20s infinite alternate ease-in-out;
+        }
+        @keyframes kenBurns { 0% { transform: scale(1); } 100% { transform: scale(1.25); } }
+
+        .overlay { min-height: 100vh; display: flex; justify-content: center; align-items: center; padding: 100px 20px; }
+        .content-box {
+            max-width: 1000px; text-align: center; padding: 50px;
+            border: 1px solid rgba(212, 175, 55, 0.2); background: rgba(0, 0, 0, 0.85);
+            backdrop-filter: blur(15px); border-radius: 5px; animation: fadeIn 2s ease-out;
+        }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+        .content-box h1 { font-family: 'Playfair Display', serif; font-size: 3.5rem; color: var(--gold); margin-bottom: 10px; letter-spacing: 4px; text-transform: uppercase; }
+        .subtitle { font-family: 'Playfair Display', serif; font-style: italic; font-size: 1.2rem; color: #D4AF37; margin-bottom: 30px; }
+        .main-description { font-size: 1.1rem; line-height: 1.8; color: #e0e0e0; margin-bottom: 40px; }
+
+        .jewelry-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 30px; margin-top: 20px; }
+        .category-card { padding: 25px; background: rgba(255, 255, 255, 0.03); border-top: 2px solid var(--gold); transition: 0.4s; }
+        .category-card:hover { background: rgba(212, 175, 55, 0.1); transform: translateY(-5px); }
+        .category-card h3 { font-family: 'Playfair Display', serif; color: var(--gold); margin-bottom: 15px; }
+
+        /* --- FOOTER CSS --- */
+        .gold-footer { background: linear-gradient(to right, #000000, #6f5a1a); color: gold; padding: 50px 0; border-top: 1px solid var(--gold); }
+        .footer-container { width: 90%; margin: auto; display: flex; justify-content: space-between; flex-wrap: wrap; }
+        .footer-col { width: 30%; min-width: 250px; margin-bottom: 20px; }
+        .gold-footer ul { list-style: none; padding: 0; }
+        .gold-footer ul li a { color: gold; text-decoration: none; font-size: 14px; line-height: 2; }
+        .footer-hr { border: 0.5px solid gold; margin: 30px 0; width: 90%; margin-left: auto; margin-right: auto; }
+
+        @media (max-width: 850px) {
+            .desktop-brands, .header-right-icons { display: none; }
+            .mobile-toggle { display: block; }
+            .logo { position: static; transform: none; margin: 0 auto; }
+            .content-box h1 { font-size: 2.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- --- HEADER (AAPKA WALA) --- -->
+    <header class="header">
+        <div class="desktop-brands">
+            <button class="brand-btn-main" id="dtBrandBtn">Brands <i class="fas fa-gem"></i></button>
+            <div class="dropdown-menu" id="dtDropdown">
+                <div class="brand-item">Khaadi Jewelry <i class="fas fa-chevron-right"></i><div class="submenu"><a href="khadi orignal.html">Original</a><a href="khaadisemi.html">Semi-Precious</a><a href="khaadiartifical.html">Artificial</a></div></div>
+                <div class="brand-item">Damas <i class="fas fa-chevron-right"></i><div class="submenu"><a href="dama original.html">Original</a><a href="dama semi .html">Semi-Precious</a><a href="dama atifical.html">Artificial</a></div></div>
+                <div class="brand-item">Tesoro <i class="fas fa-chevron-right"></i><div class="submenu"><a href="tesoro original.html">Original</a><a href="tesoro semii.html">Semi-Precious</a><a href="tesoro artificial.html">Artificial</a></div></div>
+                <div class="brand-item">Almas <i class="fas fa-chevron-right"></i><div class="submenu"><a href="almas original.html">Original</a><a href="almas semii.html">Semi-Precious</a><a href="almas artificial.html">Artificial</a></div></div>
+                <div class="brand-item">Hanif Jewellers <i class="fas fa-chevron-right"></i><div class="submenu"><a href="hanif original.html">Original</a><a href="hanif semii.html">Semi-Precious</a><a href="hanif artificial.html">Artificial</a></div></div>
+            </div>
+        </div>
+
+        <button class="mobile-toggle" id="mobMenuBtn"><i class="fas fa-bars"></i></button>
+
+        <div class="logo">
+            <img src="logo.jpeg" alt="Logo">
+        </div>
+
+        <div class="header-right-icons">
+            <a href="index.html" title="Home"><i class="fas fa-home"></i></a>
+            <a href="ash aoutus.html.html" title="About"><i class="fas fa-info-circle"></i></a>
+            <a href="contactusash (1) (1).html" title="Contact"><i class="fas fa-phone"></i></a>
+            <a href="ash feedback.html.html" title="Feedback"><i class="fas fa-comment-dots"></i></a>
+            <div class="cart-wrapper">
+                <a href="ash order.html" style="color:inherit;"><i class="fas fa-shopping-cart"></i><span class="cart-count" id="cartCount">0</span></a>
+            </div>
+        </div>
+
+        <nav class="mobile-nav" id="mobileNav">
+            <a href="index.html" class="nav-link-mob">Home</a>
+            <div class="mob-brand-header" id="mobBrandToggle">
+                <span>OUR 5 BRANDS</span> <i class="fas fa-chevron-down"></i>
+            </div>
+            <div class="mob-brand-list" id="mobBrandList">
+                <div class="mob-brand-item"><strong>Khaadi Jewelry</strong><div class="mob-cat-links"><a href="khadi orignal.html">Original</a><a href="khaadisemi.html">Semi</a><a href="khaadiartifical.html">Artificial</a></div></div>
+                <div class="mob-brand-item"><strong>Damas</strong><div class="mob-cat-links"><a href="dama original.html">Original</a><a href="dama semi .html">Semi</a><a href="dama atifical.html">Artificial</a></div></div>
+                <div class="mob-brand-item"><strong>Tesoro</strong><div class="mob-cat-links"><a href="tesoro original.html">Original</a><a href="tesoro semii.html">Semi</a><a href="tesoro artificial.html">Artificial</a></div></div>
+                <div class="mob-brand-item"><strong>Almas</strong><div class="mob-cat-links"><a href="almas original.html">Original</a><a href="almas semii.html">Semi</a><a href="almas artificial.html">Artificial</a></div></div>
+                <div class="mob-brand-item"><strong>Hanif Jewellers</strong><div class="mob-cat-links"><a href="hanif original.html">Original</a><a href="hanif semii.html">Semi</a><a href="hanif artificial.html">Artificial</a></div></div>
+            </div>
+            <a href="ash aoutus.html.html" class="nav-link-mob">About Us</a>
+            <a href="ash order.html" class="nav-link-mob">My Cart</a>
+        </nav>
+    </header>
+
+    <!-- --- BACKGROUND --- -->
+    <div class="hero-container">
+        <div class="bg-image"></div>
+    </div>
+
+    <!-- --- ABOUT US CONTENT --- -->
+    <div class="overlay">
+        <div class="content-box">
+            <h1>About Us</h1>
+            <p class="subtitle">Excellence in Every Detail</p>
+            
+            <p class="main-description">
+                Welcome to <span style="color: #FFD700; font-weight: 600;">PASCAL IMITATION JEWELLERY</span>, where we believe that every woman deserves to shine with the brilliance of gold and the charm of fine craftsmanship. Our curated collections bridge the gap between timeless tradition and contemporary fashion.
+            </p>
+
+            <div class="jewelry-grid">
+                <div class="category-card">
+                    <h3>Original Designs</h3>
+                    <p>Our signature "Original" line features high-fidelity finishes mimicking the luster of fine gold jewelry for a premium experience.</p>
+                </div>
+                <div class="category-card">
+                    <h3>Semi-Precious</h3>
+                    <p>Experience raw beauty with stunning semi-precious stones and intricate detailing, creating a royal aesthetic.</p>
+                </div>
+                <div class="category-card">
+                    <h3>Artificial Fashion</h3>
+                    <p>Stay ahead with high-quality artificial jewelry. Versatile, durable, and crafted for the modern woman's daily style.</p>
+                </div>
+            </div>
+
+            <p style="margin-top: 50px; color: var(--gold); letter-spacing: 3px; font-weight: 600;">CRAFTING MEMORIES • DEFINING ELEGANCE</p>
+        </div>
+    </div>
+
+    <!-- --- FOOTER (AAPKA WALA) --- -->
+    <footer class="gold-footer">
+        <div class="footer-container">
+            <div class="footer-col">
+                <h2 style="color: gold; font-size: 22px;">💎 Pascal imitation jwellary</h2>
+                <p style="font-size: 14px; margin-top: 10px;">Timeless elegance with handcrafted jewelry pieces designed to shine forever.</p>
+            </div>
+            <div class="footer-col">
+                <h5>Explore</h5>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="ash aoutus.html.html">About Us</a></li>
+                    <li><a href="ash feedback.html.html">Feedback</a></li>
+                    <li><a href="contactusash (1) (1).html">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h5>Contact</h5>
+                <p style="font-size: 14px;">📍 Pakistan</p>
+                <p style="font-size: 14px;">📞 +92 300 0000000</p>
+                <p style="font-size: 14px;">✉️ info@Pascalimitationjwellars.com</p>
+            </div>
+        </div>
+        <div class="footer-hr"></div>
+        <p style="text-align:center; font-size:14px; color: gold;">© 2026 Pascal imitation jwellars . All Rights Reserved.</p>
+    </footer>
+
+    <script>
+        // --- CART COUNT UPDATE ---
+        function updateBagCount() {
+            let cart = JSON.parse(localStorage.getItem("cart")) || [];
+            document.getElementById("cartCount").innerText = cart.length;
+        }
+        window.onload = updateBagCount;
+
+        // --- MENU LOGIC ---
+        const dtBtn = document.getElementById('dtBrandBtn');
+        const dtMenu = document.getElementById('dtDropdown');
+        dtBtn.addEventListener('click', (e) => { e.stopPropagation(); dtMenu.classList.toggle('active'); });
+
+        const mobBtn = document.getElementById('mobMenuBtn');
+        const mobNav = document.getElementById('mobileNav');
+        mobBtn.addEventListener('click', (e) => { e.stopPropagation(); mobNav.classList.toggle('active'); });
+
+        const mobBrandToggle = document.getElementById('mobBrandToggle');
+        const mobBrandList = document.getElementById('mobBrandList');
+        mobBrandToggle.addEventListener('click', (e) => { e.stopPropagation(); mobBrandList.classList.toggle('open'); });
+
+        document.addEventListener('click', () => {
+            dtMenu.classList.remove('active');
+            mobNav.classList.remove('active');
+        });
+    </script>
+</body>
+</html>

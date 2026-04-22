@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Luxury Feedback - Pascal Jewellery</title>
+    
+    <!-- External Fonts & Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <style>
+        /* --- HEADER CSS (EXACTLY AS PROVIDED) --- */
+        :root {
+            --gold: #D4AF37;
+            --black: #000000;
+            --dark-grey: #1a1a1a;
+            --white: #ffffff;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Playfair Display', serif, 'Segoe UI', sans-serif; }
+        
+        body { background-color: var(--black); color: var(--gold); }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 4%;
+            background: var(--black);
+            border-bottom: 2px solid var(--gold);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .brand-btn-main {
+            background: var(--gold); color: var(--black); padding: 10px 20px;
+            border: none; border-radius: 4px; cursor: pointer; font-weight: bold;
+            display: flex; align-items: center; gap: 8px; text-transform: uppercase;
+        }
+        .brand-btn-main:hover { background: var(--white); color: var(--black); }
+
+        .dropdown-menu {
+            display: none; position: absolute; top: 110%; left: 0;
+            background: var(--black); min-width: 260px; border: 1px solid var(--gold);
+            box-shadow: 0 10px 30px rgba(212, 175, 55, 0.3);
+        }
+        .dropdown-menu.active { display: block; }
+
+        .brand-item {
+            position: relative; padding: 15px 20px; border-bottom: 1px solid #333;
+            cursor: pointer; display: flex; justify-content: space-between; align-items: center;
+            color: var(--gold); transition: 0.3s;
+        }
+        .brand-item:hover { background: var(--gold); color: var(--black); }
+
+        .submenu {
+            display: none; position: absolute; left: 100%; top: -1px;
+            background: var(--black); border: 1px solid var(--gold); min-width: 180px;
+        }
+        .brand-item:hover .submenu { display: block; }
+        .submenu a { 
+            display: block; padding: 12px 15px; color: var(--gold); 
+            text-decoration: none; font-size: 14px; border-bottom: 1px solid #333;
+        }
+        .submenu a:hover { background: var(--white); color: var(--black); }
+
+        .logo { position: absolute; left: 50%; transform: translateX(-50%); }
+        .logo img { height: 55px; display: block; filter: drop-shadow(0 0 5px var(--gold)); }
+
+        .header-right-icons { display: flex; gap: 25px; align-items: center; }
+        .header-right-icons a { color: var(--gold); font-size: 1.4rem; text-decoration: none; transition: 0.3s; }
+        .header-right-icons a:hover { color: var(--white); transform: scale(1.1); }
+
+        .cart-wrapper { position: relative; cursor: pointer; }
+        .cart-count {
+            position: absolute; top: -8px; right: -10px;
+            background: var(--white); color: var(--black); border-radius: 50%;
+            padding: 2px 6px; font-size: 11px; font-weight: bold;
+        }
+
+        .mobile-toggle { display: none; font-size: 28px; cursor: pointer; color: var(--gold); background: none; border: none; }
+
+        .mobile-nav {
+            display: none; position: absolute; top: 100%; left: 0; width: 100%;
+            background: var(--black); flex-direction: column; border-top: 2px solid var(--gold);
+            max-height: 85vh; overflow-y: auto;
+        }
+        .mobile-nav.active { display: flex; }
+
+        .nav-link-mob { padding: 18px 25px; color: var(--gold); text-decoration: none; border-bottom: 1px solid #333; font-weight: bold; text-transform: uppercase; }
+        .nav-link-mob:hover { background: var(--dark-grey); color: var(--white); }
+        
+        .mob-brand-header { padding: 18px 25px; background: var(--dark-grey); color: var(--gold); font-weight: bold; cursor: pointer; display: flex; justify-content: space-between; border-bottom: 1px solid var(--gold); }
+        .mob-brand-list { display: none; background: var(--black); }
+        .mob-brand-list.open { display: block; }
+        .mob-brand-item { padding: 15px 30px; border-bottom: 1px solid #222; }
+        .mob-brand-item strong { color: var(--white); display: block; margin-bottom: 10px; font-size: 16px; }
+        .mob-cat-links { display: flex; flex-wrap: wrap; gap: 8px; }
+        .mob-cat-links a { font-size: 12px; color: var(--black); background: var(--gold); padding: 5px 12px; border-radius: 2px; text-decoration: none; font-weight: bold; }
+
+        @media (max-width: 850px) {
+            .desktop-brands, .header-right-icons { display: none; }
+            .mobile-toggle { display: block; }
+            .logo { position: static; transform: none; margin: 0 auto; }
+        }
+
+        /* --- FEEDBACK CONTENT STYLES --- */
+        :root {
+            --gold-gradient: linear-gradient(45deg, #bf953f, #fcf6ba, #b38728, #fbf5b7, #aa771c);
+            --dark-bg: #0a0a0a;
+            --gold-text: #D4AF37;
+            --input-bg: rgba(255, 255, 255, 0.05);
+        }
+
+        .feedback-wrapper {
+            position: relative;
+            min-height: 80vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 50px 0;
+            overflow: hidden;
+            background: radial-gradient(circle at center, #1a1a1a 0%, #000 100%);
+        }
+
+        .feedback-wrapper::before {
+            content: "";
+            position: absolute;
+            width: 200%;
+            height: 200%;
+            background: url('https://www.transparenttextures.com/patterns/stardust.png');
+            opacity: 0.2;
+            animation: moveBackground 50s linear infinite;
+            z-index: 0;
+        }
+
+        @keyframes moveBackground {
+            from { transform: translate(0, 0); }
+            to { transform: translate(-50%, -50%); }
+        }
+
+        .feedback-card {
+            width: 95%;
+            max-width: 450px;
+            padding: 40px;
+            background: rgba(15, 15, 15, 0.9);
+            border: 1px solid var(--gold-text);
+            border-radius: 15px;
+            box-shadow: 0 0 30px rgba(212, 175, 55, 0.2);
+            backdrop-filter: blur(10px);
+            position: relative;
+            z-index: 1;
+            animation: cardEntrance 1.2s cubic-bezier(0.17, 0.67, 0.83, 0.67);
+        }
+
+        @keyframes cardEntrance {
+            from { opacity: 0; transform: translateY(50px) scale(0.9); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        .feedback-card h2 {
+            font-family: 'Playfair Display', serif;
+            text-align: center;
+            color: var(--gold-text);
+            font-size: 2rem;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+        }
+
+        .subtitle {
+            text-align: center;
+            font-size: 0.8rem;
+            color: #888;
+            margin-bottom: 30px;
+            letter-spacing: 1px;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .feedback-card label {
+            display: block;
+            font-size: 0.75rem;
+            color: var(--gold-text);
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            font-weight: 600;
+            letter-spacing: 1px;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .feedback-card input, .feedback-card select, .feedback-card textarea {
+            width: 100%;
+            padding: 12px 15px;
+            margin-bottom: 20px;
+            background: var(--input-bg);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            border-radius: 5px;
+            color: #fff;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+        }
+
+        .feedback-card input:focus, .feedback-card select:focus, .feedback-card textarea:focus {
+            outline: none;
+            border-color: #fcf6ba;
+            background: rgba(212, 175, 55, 0.1);
+            box-shadow: 0 0 10px rgba(212, 175, 55, 0.3);
+        }
+
+        .feedback-card button {
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 5px;
+            background: var(--gold-gradient);
+            color: #000;
+            font-weight: bold;
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            transition: 0.4s;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .feedback-card button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(212, 175, 55, 0.4);
+        }
+
+        #successMsg {
+            display: none;
+            text-align: center;
+            color: #4BB543;
+            margin-top: 15px;
+            font-size: 0.9rem;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        /* --- FOOTER CSS (EXACTLY AS PROVIDED) --- */
+        .gold-footer {
+            background: linear-gradient(to right, #000000, #6f5a1a);
+            color: gold;
+            padding: 50px 0;
+            font-family: Arial, sans-serif;
+            margin-top: 0;
+        }
+        .gold-footer .logo-f { color: gold; font-size: 22px; font-weight: bold; margin-bottom: 15px; display: block; }
+        .gold-footer p { font-size: 14px; color: gold; line-height: 1.6; margin-bottom: 10px; }
+        .gold-footer h5 { color: gold; margin-bottom: 15px; font-size: 18px; text-transform: uppercase; }
+        .gold-footer ul { list-style: none; padding: 0; }
+        .gold-footer ul li { margin-bottom: 8px; }
+        .gold-footer ul li a { color: gold; text-decoration: none; font-size: 14px; transition: 0.3s; }
+        .gold-footer ul li a:hover { color: white; padding-left: 5px; }
+        .gold-footer hr { border: 0; border-top: 0.5px solid gold; margin: 30px 0; }
+        .gold-footer .text-center { text-align: center; font-size: 14px; }
+        .container { width: 90%; margin: auto; }
+        .row { display: flex; justify-content: space-between; flex-wrap: wrap; }
+        .col-md-4 { width: 30%; }
+
+        @media (max-width: 768px) { 
+            .col-md-4 { width: 100%; margin-bottom: 20px; } 
+        }
+    </style>
+</head>
+<body>
+
+    <!-- --- HEADER --- -->
+    <header class="header">
+        <div class="desktop-brands">
+            <button class="brand-btn-main" id="dtBrandBtn">Brands <i class="fas fa-gem"></i></button>
+            <div class="dropdown-menu" id="dtDropdown">
+                <div class="brand-item">Khaadi Jewelry <i class="fas fa-chevron-right"></i><div class="submenu"><a href="khadi orignal.html">Original</a><a href="khaadisemi.html">Semi-Precious</a><a href="khaadiartifical.html">Artificial</a></div></div>
+                <div class="brand-item">Damas <i class="fas fa-chevron-right"></i><div class="submenu"><a href="dama original.html">Original</a><a href="dama semi .html">Semi-Precious</a><a href="dama atifical.html">Artificial</a></div></div>
+                <div class="brand-item">Tesoro <i class="fas fa-chevron-right"></i><div class="submenu"><a href="tesoro original.html">Original</a><a href="tesoro semii.html">Semi-Precious</a><a href="tesoro artificial.html">Artificial</a></div></div>
+                <div class="brand-item">Almas <i class="fas fa-chevron-right"></i><div class="submenu"><a href="almas original.html">Original</a><a href="almas semii.html">Semi-Precious</a><a href="almas artificial.html">Artificial</a></div></div>
+                <div class="brand-item">Hanif Jewellers <i class="fas fa-chevron-right"></i><div class="submenu"><a href="hanif original.html">Original</a><a href="hanif semii.html">Semi-Precious</a><a href="hanif artificial.html">Artificial</a></div></div>
+            </div>
+        </div>
+
+        <button class="mobile-toggle" id="mobMenuBtn"><i class="fas fa-bars"></i></button>
+
+        <div class="logo">
+            <img src="logo.jpeg" alt="Gold Logo" onerror="this.src='https://via.placeholder.com/120x50/000000/D4AF37?text=LOGO'">
+        </div>
+
+        <div class="header-right-icons">
+            <a href="index.html" title="Home"><i class="fas fa-home"></i></a>
+            <a href="ash aoutus.html.html" title="About"><i class="fas fa-info-circle"></i></a>
+            <a href="contactusash (1) (1).html" title="Contact"><i class="fas fa-phone"></i></a>
+            <a href="ash feedback.html.html" title="Feedback"><i class="fas fa-comment-dots"></i></a>
+            <div class="cart-wrapper">
+                <a href="ash order.html"><i class="fas fa-shopping-cart"></i><span class="cart-count">0</span></a>
+            </div>
+        </div>
+
+        <nav class="mobile-nav" id="mobileNav">
+            <a href="index.html" class="nav-link-mob">Home</a>
+            <div class="mob-brand-header" id="mobBrandToggle">
+                <span>OUR 5 BRANDS</span> <i class="fas fa-chevron-down"></i>
+            </div>
+            <div class="mob-brand-list" id="mobBrandList">
+                <div class="mob-brand-item"><strong>Khaadi Jewelry</strong><div class="mob-cat-links"><a href="khadi orignal.html">Original</a><a href="khaadisemi.html">Semi</a><a href="khaadiartifical.html">Artificial</a></div></div>
+                <div class="mob-brand-item"><strong>Damas</strong><div class="mob-cat-links"><a href="dama original.html">Original</a><a href="dama semi .html">Semi</a><a href="dama atifical.html">Artificial</a></div></div>
+                <div class="mob-brand-item"><strong>Tesoro</strong><div class="mob-cat-links"><a href="tesoro original.html">Original</a><a href="tesoro semii.html">Semi</a><a href="tesoro artificial.html">Artificial</a></div></div>
+                <div class="mob-brand-item"><strong>Almas</strong><div class="mob-cat-links"><a href="almas original.html">Original</a><a href="almas semii.html">Semi</a><a href="almas artificial.html">Artificial</a></div></div>
+                <div class="mob-brand-item"><strong>Hanif Jewellers</strong><div class="mob-cat-links"><a href="hanif original.html">Original</a><a href="hanif semii.html">Semi</a><a href="hanif artificial.html">Artificial</a></div></div>
+            </div>
+            <a href="ash aoutus.html.html" class="nav-link-mob">About Us</a>
+            <a href="contactusash (1) (1).html" class="nav-link-mob">Contact Us</a>
+            <a href="ash feedback.html.html" class="nav-link-mob">Feedback</a>
+            <a href="ash order.html" class="nav-link-mob" id="mobCartBtn">My Cart</a>
+        </nav>
+    </header>
+
+    <!-- --- FEEDBACK MAIN --- -->
+    <main class="feedback-wrapper">
+        <div class="feedback-card">
+            <h2>Feedback</h2>
+            <p class="subtitle">Your thoughts shine as bright as our gold</p>
+
+            <form id="luxuryForm">
+                <label for="email">Email Address</label>
+                <input type="email" id="email" placeholder="Enter your email" required>
+
+                <label for="rating">Experience Rating</label>
+                <select id="rating" required>
+                    <option value="" disabled selected>Select Rating</option>
+                    <option value="5">⭐⭐⭐⭐⭐ Excellent</option>
+                    <option value="4">⭐⭐⭐⭐ Very Good</option>
+                    <option value="3">⭐⭐⭐ Good</option>
+                    <option value="2">⭐⭐ Fair</option>
+                    <option value="1">⭐ Poor</option>
+                </select>
+
+                <label for="message">Your Message</label>
+                <textarea id="message" placeholder="Tell us about your experience..." rows="5" required></textarea>
+
+                <button type="submit">Send Feedback</button>
+                <div id="successMsg">Thank you! Your feedback is saved.</div>
+            </form>
+        </div>
+    </main>
+
+    <!-- --- FOOTER --- -->
+    <footer class="gold-footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4">
+                    <h2 class="logo-f">💎 Pascal imitation jwellary</h2>
+                    <p>Timeless elegance with handcrafted jewelry pieces designed to shine forever.</p>
+                </div>
+                <div class="col-md-4">
+                    <h5>Explore</h5>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="ash aoutus.html.html">about us</a></li>
+                        <li><a href="ash feedback.html.html">feedback</a></li>
+                        <li><a href="contactusash (1) (1).html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-4">
+                    <h5>Contact</h5>
+                    <p>📍 Pakistan</p>
+                    <p>📞 +92 300 0000000</p>
+                    <p>✉️ info@Pascalimitationjwellars.com</p>
+                </div>
+            </div>
+            <hr>
+            <p class="text-center">© 2026 Pascal imitation jwellars . All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <!-- --- SCRIPTS --- -->
+    <script>
+        // --- Header Functionality ---
+        const dtBtn = document.getElementById('dtBrandBtn');
+        const dtMenu = document.getElementById('dtDropdown');
+        if(dtBtn) dtBtn.addEventListener('click', (e) => { e.stopPropagation(); dtMenu.classList.toggle('active'); });
+
+        const mobBtn = document.getElementById('mobMenuBtn');
+        const mobNav = document.getElementById('mobileNav');
+        if(mobBtn) mobBtn.addEventListener('click', (e) => { e.stopPropagation(); mobNav.classList.toggle('active'); });
+
+        const mobBrandToggle = document.getElementById('mobBrandToggle');
+        const mobBrandList = document.getElementById('mobBrandList');
+        if(mobBrandToggle) mobBrandToggle.addEventListener('click', (e) => {
+            e.stopPropagation();
+            mobBrandList.classList.toggle('open');
+        });
+
+        document.addEventListener('click', () => {
+            if(dtMenu) dtMenu.classList.remove('active');
+            if(mobNav) mobNav.classList.remove('active');
+        });
+
+        // --- FEEDBACK STORAGE SCRIPT (FIXED) ---
+        const feedbackForm = document.getElementById('luxuryForm');
+        const successMessage = document.getElementById('successMsg');
+
+        feedbackForm.addEventListener('submit', function(event) {
+            event.preventDefault();
+
+            // Collect values
+            const feedbackEntry = {
+                email: document.getElementById('email').value,
+                rating: document.getElementById('rating').value,
+                message: document.getElementById('message').value,
+                date: new Date().toLocaleString()
+            };
+
+            try {
+                // Get existing data safely
+                let existingFeedbacks = localStorage.getItem('jewelleryFeedback');
+                
+                // Parse it or start fresh if empty/corrupted
+                let feedbackArray = [];
+                if (existingFeedbacks) {
+                    feedbackArray = JSON.parse(existingFeedbacks);
+                    // Ensure it's actually an array
+                    if (!Array.isArray(feedbackArray)) feedbackArray = [];
+                }
+
+                // Add new entry
+                feedbackArray.push(feedbackEntry);
+
+                // Save back to Local Storage
+                localStorage.setItem('jewelleryFeedback', JSON.stringify(feedbackArray));
+
+                // Success Feedback to User
+                successMessage.style.display = 'block';
+                feedbackForm.reset();
+                
+                // Debugging (Aap F12 console mein dekh sakte hain)
+                console.log("Feedback Saved Successfully!");
+                console.table(feedbackArray);
+
+            } catch (error) {
+                console.error("Local Storage Error:", error);
+                alert("Data save nahi ho saka. Browser ki storage full ho sakti hai.");
+            }
+
+            // Hide success message after 3 seconds
+            setTimeout(() => { successMessage.style.display = 'none'; }, 3000);
+        });
+    </script>
+</body>
+</html>
